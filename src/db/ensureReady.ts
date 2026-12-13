@@ -1,9 +1,9 @@
 import path from 'node:path';
 import { migrate } from 'drizzle-orm/neon-http/migrator';
 import { count } from 'drizzle-orm';
-import * as schema from './schema';
-import { getDb, isDatabaseConfigured } from '../server/store';
-import { seedAboutZunifyDatabase } from './seed';
+import * as schema from './schema.js';
+import { getDb, isDatabaseConfigured } from '../server/store.js';
+import { seedAboutZunifyDatabase } from './seed.js';
 
 let initializedPromise: Promise<{ migrated: boolean; seeded: boolean; skipped?: string }> | null = null;
 
