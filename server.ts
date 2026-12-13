@@ -2762,7 +2762,7 @@ export async function createApp(): Promise<express.Express> {
     );
   };
 
-  if (process.env.NODE_ENV !== 'production') {
+  if (!isProductionRuntime()) {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
