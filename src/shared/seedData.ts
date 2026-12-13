@@ -1508,6 +1508,67 @@ const RAW_50_PRODUCTS: RawProductSeed[] = [
   },
 ];
 
+const RAW_EXISTING_PRODUCTS: RawProductSeed[] = [
+  {
+    num: 51,
+    name: 'DeepSocial',
+    slug: 'deepsocial',
+    categorySlug: 'social-community',
+    tagline: 'A space for ideas, meaningful conversations and new connections.',
+    shortDescription: 'Share stories, discover new ideas, and join a community built around meaningful conversations.',
+    overview:
+      'DeepSocial is Zunify’s social product, created around the idea that people should have a welcoming space to share stories, discover new ideas, and build new connections. Its official positioning is simple: a space for ideas, meaningful conversations and new connections. This project is listed separately from the 50-tool roadmap; public access details will be added when its official product URL is confirmed.',
+    accentColor: '#7C3AED',
+    secondaryColor: '#F3E8FF',
+    iconKey: 'community',
+    platforms: ['website', 'web-app'],
+    audience: ['Everyday internet users', 'Creators', 'Communities'],
+    benefits: [
+      'A place to share stories and personal perspectives',
+      'Discover ideas and conversations shared by others',
+      'Build meaningful connections within a community',
+    ],
+    plannedFeatures: [
+      ['Share Stories', 'Create and share stories with a community.'],
+      ['Discover Ideas', 'Explore ideas and conversations shared by others.'],
+      ['Meaningful Connections', 'Find and connect with people through shared interests and conversations.'],
+    ],
+    faqs: [
+      ['What is DeepSocial?', 'DeepSocial is Zunify’s social product: a space for ideas, meaningful conversations and new connections.'],
+      ['Can I access DeepSocial from this page?', 'This page introduces the project. An official public product URL has not yet been added to the About Zunify catalogue.'],
+    ],
+  },
+  {
+    num: 52,
+    name: 'Zunify AI',
+    slug: 'zunify-ai',
+    categorySlug: 'ai-assistants',
+    tagline: 'Meet Naira 1.1, your AI assistant on Zunify AI.',
+    shortDescription: 'A multilingual AI chat experience centered on Naira 1.1, built to help with ideas, questions, and writing.',
+    overview:
+      'Meet Naira 1.1, your AI assistant on Zunify AI. Bring it a rough idea, a tricky question, or a draft that does not sound quite right. Zunify AI is an open-source AI chat website project with support planned for English, Urdu, and Roman Urdu, cloud chat, an optional on-device chat mode, conversation history, streaming responses, retry and copy controls, and attachments. The project is listed separately from the 50-tool roadmap; its public production URL will be added after release details are confirmed.',
+    accentColor: '#0F766E',
+    secondaryColor: '#CCFBF1',
+    iconKey: 'ai-assistant',
+    platforms: ['website', 'web-app'],
+    audience: ['Students', 'Professionals', 'Creators', 'Everyday internet users'],
+    benefits: [
+      'A clear assistant identity built around Naira 1.1',
+      'Multilingual conversations in English, Urdu, and Roman Urdu',
+      'Cloud and optional on-device chat experiences',
+    ],
+    plannedFeatures: [
+      ['Multilingual AI Chat', 'Chat naturally in English, Urdu, and Roman Urdu.'],
+      ['Cloud and On-Device Modes', 'Use cloud chat or an optional local browser-based chat mode.'],
+      ['Conversation Workspace', 'Keep chat history, stream responses, retry or copy answers, and work with attachments.'],
+    ],
+    faqs: [
+      ['Who is Naira 1.1?', 'Naira 1.1 is the assistant identity powering Zunify AI.'],
+      ['Is Zunify AI publicly available?', 'Zunify AI is listed here as an Alpha project. Its public production URL will be added after release details are confirmed.'],
+    ],
+  },
+];
+
 export function createInitialSeedData(): FullStoreSnapshot {
   const nowIso = '2026-12-10T00:00:00.000Z';
 
@@ -1561,6 +1622,24 @@ export function createInitialSeedData(): FullStoreSnapshot {
         'Fast, privacy-conscious utilities for software engineers, writers, marketers, and everyday internet users.',
       accentColor: '#202124',
       displayOrder: 5,
+    },
+    {
+      id: 'cat-social',
+      slug: 'social-community',
+      name: 'Social & Community',
+      shortName: 'Social',
+      description: 'Community-centered social experiences for sharing stories, discovering ideas, and building meaningful connections.',
+      accentColor: '#7C3AED',
+      displayOrder: 6,
+    },
+    {
+      id: 'cat-ai',
+      slug: 'ai-assistants',
+      name: 'AI & Assistants',
+      shortName: 'AI',
+      description: 'Conversational AI experiences and helpful digital assistants built around thoughtful, accessible interactions.',
+      accentColor: '#0F766E',
+      displayOrder: 7,
     },
   ];
 
@@ -1704,6 +1783,66 @@ export function createInitialSeedData(): FullStoreSnapshot {
     };
   });
 
+  const existingProducts: Product[] = RAW_EXISTING_PRODUCTS.map((raw) => {
+    const lifecycleStatus = raw.slug === 'zunify-ai' ? ('Alpha' as const) : ('In Development' as const);
+    return {
+      id: `prod-${String(raw.num).padStart(2, '0')}`,
+      slug: raw.slug,
+      name: raw.name,
+      tagline: raw.tagline,
+      shortDescription: raw.shortDescription,
+      overview: raw.overview,
+      categorySlug: raw.categorySlug,
+      lifecycleStatus,
+      publishingStatus: 'Published',
+      platforms: raw.platforms,
+      featured: false,
+      showInLauncher: true,
+      launcherOrder: raw.num,
+      displayOrder: raw.num,
+      accentColor: raw.accentColor,
+      secondaryColor: raw.secondaryColor,
+      iconKey: raw.iconKey,
+      officialUrl: null,
+      expectedLaunchDate: null,
+      launchDateConfirmed: false,
+      systemRequirements: 'Modern web browser (Chrome, Firefox, Safari, or Edge) on desktop or mobile.',
+      intendedAudience: raw.audience,
+      benefits: raw.benefits,
+      features: raw.plannedFeatures.map(([title, description], fIdx) => ({
+        id: `feat-${raw.num}-${fIdx + 1}`,
+        title,
+        description,
+        isAvailable: false,
+      })),
+      faqs: raw.faqs.map(([question, answer], qIdx) => ({
+        id: `faq-${raw.num}-${qIdx + 1}`,
+        question,
+        answer,
+      })),
+      releases: [],
+      downloads: [],
+      screenshots: [],
+      promoVideoUrl: null,
+      relatedSlugs: [],
+      statusHistory: [
+        {
+          id: `hist-existing-${raw.num}`,
+          fromStatus: 'Planned',
+          toStatus: lifecycleStatus,
+          changedBy: 'System Seed',
+          note: 'Listed as a separate existing Zunify project, outside the 50-tool roadmap.',
+          changedAt: nowIso,
+        },
+      ],
+      seoTitle: `${raw.name} — About Zunify`,
+      seoDescription: raw.shortDescription,
+      createdAt: nowIso,
+      updatedAt: nowIso,
+    };
+  });
+  products.push(...existingProducts);
+
   const homepageSections: HomepageSectionConfig[] = [
     {
       id: 'sec-hero',
@@ -1718,7 +1857,7 @@ export function createInitialSeedData(): FullStoreSnapshot {
       id: 'sec-ecosystem',
       key: 'ecosystem',
       title: 'Explore our ecosystem',
-      subtitle: 'Discover our 50-product roadmap, research labs, upcoming launches, and guiding commitments.',
+      subtitle: 'Discover our 50-tool roadmap, existing projects DeepSocial and Zunify AI, research labs, and guiding commitments.',
       enabled: true,
       displayOrder: 2,
     },
@@ -1731,12 +1870,20 @@ export function createInitialSeedData(): FullStoreSnapshot {
       displayOrder: 3,
     },
     {
+      id: 'sec-existing',
+      key: 'existing',
+      title: 'Existing Zunify Projects',
+      subtitle: 'Explore DeepSocial and Zunify AI with Naira 1.1, listed separately from the 50-tool roadmap.',
+      enabled: true,
+      displayOrder: 4,
+    },
+    {
       id: 'sec-everyday',
       key: 'everyday',
       title: 'Technology for everyday life',
       subtitle: 'Designed to solve practical tasks clearly for people across disciplines and backgrounds.',
       enabled: true,
-      displayOrder: 4,
+      displayOrder: 5,
     },
     {
       id: 'sec-discover50',
@@ -1744,7 +1891,7 @@ export function createInitialSeedData(): FullStoreSnapshot {
       title: 'Discover all 50 products',
       subtitle: '50 Products. Endless Possibilities. One Zunify.',
       enabled: true,
-      displayOrder: 5,
+      displayOrder: 6,
     },
     {
       id: 'sec-available',
@@ -1752,7 +1899,7 @@ export function createInitialSeedData(): FullStoreSnapshot {
       title: 'Available now',
       subtitle: 'Verified Zunify products currently live and open for public use.',
       enabled: true,
-      displayOrder: 6,
+      displayOrder: 7,
     },
     {
       id: 'sec-comingsoon',
@@ -1760,7 +1907,7 @@ export function createInitialSeedData(): FullStoreSnapshot {
       title: 'Coming soon',
       subtitle: 'Follow upcoming releases and register for launch notifications.',
       enabled: true,
-      displayOrder: 7,
+      displayOrder: 8,
     },
     {
       id: 'sec-innovation',
@@ -1768,7 +1915,7 @@ export function createInitialSeedData(): FullStoreSnapshot {
       title: 'Innovation at Zunify',
       subtitle: 'Engineering browser-first, privacy-focused, accessible tools for the modern web.',
       enabled: true,
-      displayOrder: 8,
+      displayOrder: 9,
     },
     {
       id: 'sec-news',
@@ -1776,7 +1923,7 @@ export function createInitialSeedData(): FullStoreSnapshot {
       title: 'Latest from Zunify',
       subtitle: 'Announcements, product milestones, and engineering stories from our newsroom.',
       enabled: true,
-      displayOrder: 9,
+      displayOrder: 10,
     },
     {
       id: 'sec-commitments',
@@ -1784,7 +1931,7 @@ export function createInitialSeedData(): FullStoreSnapshot {
       title: 'Our commitments',
       subtitle: 'Principles guiding privacy, security, accessibility, and responsible technology across every product.',
       enabled: true,
-      displayOrder: 10,
+      displayOrder: 11,
     },
     {
       id: 'sec-numbers',
@@ -1792,7 +1939,7 @@ export function createInitialSeedData(): FullStoreSnapshot {
       title: 'Zunify in numbers',
       subtitle: 'Live statistics derived directly from the About Zunify product and publishing database.',
       enabled: true,
-      displayOrder: 11,
+      displayOrder: 12,
     },
     {
       id: 'sec-newsletter',
@@ -1800,7 +1947,7 @@ export function createInitialSeedData(): FullStoreSnapshot {
       title: 'Stay connected with Zunify.',
       subtitle: 'Receive official product launch announcements, roadmap milestones, and company updates.',
       enabled: true,
-      displayOrder: 12,
+      displayOrder: 13,
     },
   ];
 
@@ -1832,6 +1979,8 @@ export function createInitialSeedData(): FullStoreSnapshot {
     { id: 'nav-p-10', label: 'Calculators & Finance', href: '/products/category/calculators-finance', group: 'products', displayOrder: 10, enabled: true },
     { id: 'nav-p-11', label: 'Video & Audio', href: '/products/category/video-audio', group: 'products', displayOrder: 11, enabled: true },
     { id: 'nav-p-12', label: 'Developer & Utilities', href: '/products/category/developer-utilities', group: 'products', displayOrder: 12, enabled: true },
+    { id: 'nav-p-13', label: 'DeepSocial', href: '/products/deepsocial', group: 'products', displayOrder: 13, enabled: true },
+    { id: 'nav-p-14', label: 'Zunify AI · Naira 1.1', href: '/products/zunify-ai', group: 'products', displayOrder: 14, enabled: true },
     // Innovation dropdown
     { id: 'nav-i-1', label: 'Zunify Labs', href: '/innovation/labs', group: 'innovation', description: 'Early prototypes and shared tooling', displayOrder: 1, enabled: true },
     { id: 'nav-i-2', label: 'Upcoming Products', href: '/coming-soon', group: 'innovation', description: 'Preview products in preparation', displayOrder: 2, enabled: true },
@@ -1858,6 +2007,8 @@ export function createInitialSeedData(): FullStoreSnapshot {
         { label: 'Websites', href: '/websites' },
         { label: 'Applications', href: '/apps' },
         { label: 'Extensions', href: '/extensions' },
+        { label: 'DeepSocial', href: '/products/deepsocial' },
+        { label: 'Zunify AI · Naira 1.1', href: '/products/zunify-ai' },
       ],
     },
     {
@@ -1870,6 +2021,8 @@ export function createInitialSeedData(): FullStoreSnapshot {
         { label: 'Calculators & Finance', href: '/products/category/calculators-finance' },
         { label: 'Video & Audio', href: '/products/category/video-audio' },
         { label: 'Developer & Utilities', href: '/products/category/developer-utilities' },
+        { label: 'Social & Community', href: '/products/category/social-community' },
+        { label: 'AI & Assistants', href: '/products/category/ai-assistants' },
       ],
     },
     {
@@ -2345,10 +2498,11 @@ export function createInitialSeedData(): FullStoreSnapshot {
         'Zunify LLC is a technology company focused on creating practical, accessible digital products and online tools that simplify everyday work and creativity.',
         'Through the About Zunify platform, we share our complete 50-product ecosystem across PDF & Documents, Image & Creative, Calculators & Finance, Video & Audio, and Developer & Everyday Utilities—offering a transparent window into what we are building today and where our roadmap is heading next.',
         'Each product in the Zunify ecosystem is developed and deployed as a focused standalone experience while sharing our core principles of speed, clarity, accessibility, and user privacy.',
+        'Alongside the 50-tool roadmap, the portfolio also features DeepSocial, Zunify’s social product for ideas, meaningful conversations, and new connections, and Zunify AI, an AI chat project centered on the Naira 1.1 assistant.',
       ],
       requiresOwnerReview: false,
       seoTitle: 'About Zunify — Company Overview',
-      seoDescription: 'Learn about Zunify LLC, our mission to build technology for everyone, and our 50-product digital ecosystem.',
+      seoDescription: 'Learn about Zunify LLC, its 50-tool roadmap, DeepSocial, and Zunify AI with Naira 1.1.',
       updatedAt: nowIso,
     },
     {
@@ -2361,10 +2515,11 @@ export function createInitialSeedData(): FullStoreSnapshot {
         'Zunify began with an everyday observation: performing basic digital tasks online—compressing a PDF, resizing an image, checking a loan schedule, extracting audio, or formatting code—had become unnecessarily noisy and fragmented.',
         'Too many tools buried simple utility beneath cluttered popups, confusing workflows, and inconsistent interfaces. We set out to build a cohesive alternative: an international-grade technology ecosystem where every tool feels calm, fast, trustworthy, and straightforward.',
         'About Zunify serves as the central home of that vision—connecting our upcoming products, research initiatives, commitments, and newsroom in one transparent corporate platform.',
+        'The wider portfolio also includes DeepSocial, a social product built around meaningful conversations and community, and Zunify AI, the home of Naira 1.1, a multilingual AI assistant project.',
       ],
       requiresOwnerReview: false,
       seoTitle: 'Our Story — About Zunify',
-      seoDescription: 'Discover how Zunify LLC started and why we are building 50 focused everyday digital products.',
+      seoDescription: 'Discover Zunify LLC’s 50-tool roadmap alongside DeepSocial and Zunify AI with Naira 1.1.',
       updatedAt: nowIso,
     },
     {
@@ -2661,7 +2816,7 @@ export function createInitialSeedData(): FullStoreSnapshot {
     googleSiteVerification: '',
     defaultSeoTitle: 'About Zunify — Building Technology for Everyone',
     defaultSeoDescription:
-      'Official corporate website and 50-product technology ecosystem for Zunify LLC. Explore products, innovation, commitments, and news.',
+      'Official corporate website for Zunify LLC. Explore its 50-tool roadmap, DeepSocial, and Zunify AI with Naira 1.1.',
   };
 
   return {
@@ -2695,7 +2850,7 @@ export function createInitialSeedData(): FullStoreSnapshot {
         action: 'SEED_INITIALIZED',
         resourceType: 'ecosystem',
         resourceId: 'zunify-50',
-        summary: 'Initialized About Zunify catalog with 50 approved products across 5 categories.',
+        summary: 'Initialized the 50-tool roadmap plus separate DeepSocial and Zunify AI project listings.',
         createdAt: nowIso,
       },
     ],
