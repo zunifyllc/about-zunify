@@ -4,7 +4,7 @@ import { ArrowRight, Search } from 'lucide-react';
 import type { SearchResultItem } from '../shared/types';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
-const SUGGESTED_QUERIES = ['PDF', 'Image', 'Mortgage', 'Privacy', 'ZunifyDev', 'Video', 'Roadmap'];
+const SUGGESTED_QUERIES = ['DeepSocial', 'Zunify AI', 'Naira 1.1', 'PDF', 'Image', 'Mortgage', 'Roadmap'];
 
 function highlightMatch(text: string, query: string): React.ReactNode {
   const q = query.trim();
@@ -30,7 +30,7 @@ export const SearchPage: React.FC = () => {
 
   useDocumentMeta({
     title: initialQ ? `Search "${initialQ}" — About Zunify` : 'Search — About Zunify',
-    description: 'Search across all 50 Zunify products, categories, newsroom articles, innovation projects, and company pages.',
+    description: 'Search the Zunify product ecosystem, including DeepSocial and Zunify AI with Naira 1.1, plus categories, newsroom articles, and company pages.',
     canonicalPath: '/search',
   });
 
@@ -95,7 +95,7 @@ export const SearchPage: React.FC = () => {
         Search About Zunify
       </h1>
       <p className="mt-3 text-base text-[#5F6368]">
-        Find products across all five categories, newsroom stories, research, and company resources.
+        Find products across our categories, including DeepSocial and Zunify AI, alongside newsroom stories, research, and company resources.
       </p>
 
       {/* Search Box */}
