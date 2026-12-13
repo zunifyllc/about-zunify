@@ -2786,15 +2786,15 @@ const isDirectEntry =
   typeof process.argv[1] === 'string' &&
   (process.argv[1].endsWith('server.ts') || process.argv[1].endsWith('server.js'));
 
+// Vercel's Express runtime requires the Express application to be the module's
+// default export. Top-level await ensures all routes and middleware are mounted
+// before the function receives its first request.
+const app = await createApp();
+export default app;
+
+// Local development still starts a regular HTTP listener when run via tsx.
 if (isDirectEntry) {
-  createApp()
-    .then((app) => {
-      app.listen(PORT, '0.0.0.0', () => {
-        console.log(`About Zunify server listening on http://localhost:${PORT}`);
-      });
-    })
-    .catch((err) => {
-      console.error('Failed to start About Zunify server:', err);
-      process.exit(1);
-    });
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`About Zunify server listening on http://localhost:${PORT}`);
+  });
 }
