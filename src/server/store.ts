@@ -2,8 +2,8 @@ import crypto from 'node:crypto';
 import { neon } from '@neondatabase/serverless';
 import { drizzle, type NeonHttpDatabase } from 'drizzle-orm/neon-http';
 import { asc, desc, eq } from 'drizzle-orm';
-import * as schema from '../db/schema';
-import { createInitialSeedData, type FullStoreSnapshot } from '../shared/seedData';
+import * as schema from '../db/schema.js';
+import { createInitialSeedData, type FullStoreSnapshot } from '../shared/seedData.js';
 import type {
   AdminRole,
   AdminUserProfile,
@@ -28,8 +28,8 @@ import type {
   RoadmapItem,
   SiteSettings,
   StaticPage,
-} from '../shared/types';
-import { getDatabaseUrl, getGoogleSiteVerification, getSiteUrl, isProductionRuntime } from './env';
+} from '../shared/types.js';
+import { getDatabaseUrl, getGoogleSiteVerification, getSiteUrl, isProductionRuntime } from './env.js';
 
 export class ServiceUnavailableError extends Error {
   public readonly status = 503;
