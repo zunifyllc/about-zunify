@@ -22,7 +22,7 @@ import type {
   RoadmapItem,
   SiteSettings,
   StaticPage,
-} from './types';
+} from './types.js';
 
 export const EDITORIAL_IMAGES = {
   logo: '/assets/aistudio/Zunify_LLC_33bbaf8d.png',
