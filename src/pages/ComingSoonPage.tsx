@@ -9,6 +9,8 @@ import { ProductIcon } from '../components/ProductIcon';
 import { NotifyMeModal } from '../components/NotifyMeModal';
 import { EDITORIAL_IMAGES } from '../shared/seedData';
 
+const EXISTING_PROJECT_CATEGORY_SLUGS = ['social-community', 'ai-assistants'];
+
 export const ComingSoonPage: React.FC = () => {
   const { products, categories, roadmap } = useZunify();
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
@@ -17,13 +19,17 @@ export const ComingSoonPage: React.FC = () => {
   useDocumentMeta({
     title: 'Coming Soon Portal — About Zunify',
     description:
-      'Explore all upcoming Zunify products currently in preparation, review planned capabilities, and register for launch notifications.',
+      'Explore the 50-tool Zunify roadmap, review planned capabilities, and register for launch notifications. DeepSocial and Zunify AI have separate project pages in the full catalogue.',
     canonicalPath: '/coming-soon',
   });
 
   const upcomingProducts = useMemo(() => {
     return products
-      .filter((p) => isUpcomingStatus(p.lifecycleStatus))
+      .filter(
+        (p) =>
+          isUpcomingStatus(p.lifecycleStatus) &&
+          !EXISTING_PROJECT_CATEGORY_SLUGS.includes(p.categorySlug)
+      )
       .filter((p) => (selectedCategory === 'all' ? true : p.categorySlug === selectedCategory));
   }, [products, selectedCategory]);
 
@@ -94,7 +100,7 @@ export const ComingSoonPage: React.FC = () => {
         >
           All upcoming ({products.filter((p) => isUpcomingStatus(p.lifecycleStatus)).length})
         </button>
-        {categories.map((cat) => {
+        {categories.filter((cat) => !EXISTING_PROJECT_CATEGORY_SLUGS.includes(cat.slug)).map((cat) => {
           const count = products.filter(
             (p) => p.categorySlug === cat.slug && isUpcomingStatus(p.lifecycleStatus)
           ).length;
