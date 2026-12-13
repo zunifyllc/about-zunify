@@ -424,6 +424,22 @@ export const ProductIcon: React.FC<ProductIconProps> = ({
             <path d="M4 9h16M16 5l4 4-4 4M20 15H4M8 11l-4 4 4 4" stroke={accentColor} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
           </>
         );
+      case 'community':
+        return (
+          <>
+            <circle cx="8" cy="9" r="3" fill={accentColor} fillOpacity="0.18" stroke={accentColor} strokeWidth="1.8" />
+            <circle cx="17" cy="8" r="2.5" fill={accentColor} fillOpacity="0.12" stroke={accentColor} strokeWidth="1.7" />
+            <path d="M3.5 19c.6-3 2.2-4.5 4.5-4.5s3.9 1.5 4.5 4.5M14 14.5c2.8-.8 5.1.8 6 3.8" stroke={accentColor} strokeWidth="1.8" strokeLinecap="round" />
+          </>
+        );
+      case 'ai-assistant':
+        return (
+          <>
+            <path d="M12 3.2 14 9l5.8 2-5.8 2-2 5.8-2-5.8-5.8-2L10 9l2-5.8Z" fill={accentColor} fillOpacity="0.14" stroke={accentColor} strokeWidth="1.7" strokeLinejoin="round" />
+            <path d="m19 15.5.9 2.2 2.1.8-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.8.9-2.2Z" fill={accentColor} />
+            <circle cx="5" cy="18.5" r="1.2" fill={accentColor} />
+          </>
+        );
       case 'time':
       default:
         return (
