@@ -9,6 +9,9 @@ import { isAvailableNowProduct, isUpcomingStatus } from '../lib/domain';
 import { ProductIcon } from '../components/ProductIcon';
 import { NotifyMeModal } from '../components/NotifyMeModal';
 
+const EXISTING_PROJECT_SLUGS = ['deepsocial', 'zunify-ai'];
+const EXISTING_PROJECT_CATEGORY_SLUGS = ['social-community', 'ai-assistants'];
+
 const EVERYDAY_AUDIENCES = [
   {
     title: 'Students',
@@ -102,12 +105,34 @@ export const HomePage: React.FC = () => {
   );
 
   const upcomingProducts = useMemo(
-    () => products.filter((p) => isUpcomingStatus(p.lifecycleStatus)).slice(0, 6),
+    () =>
+      products
+        .filter(
+          (p) =>
+            isUpcomingStatus(p.lifecycleStatus) &&
+            !EXISTING_PROJECT_CATEGORY_SLUGS.includes(p.categorySlug)
+        )
+        .slice(0, 6),
     [products]
   );
 
+  const existingProducts = useMemo(
+    () => products.filter((p) => EXISTING_PROJECT_SLUGS.includes(p.slug)),
+    [products]
+  );
+
+  const roadmapCategories = useMemo(
+    () => categories.filter((category) => !EXISTING_PROJECT_CATEGORY_SLUGS.includes(category.slug)),
+    [categories]
+  );
+
   const activeCategoryProducts = useMemo(
-    () => products.filter((p) => p.categorySlug === activeCategorySlug),
+    () =>
+      products.filter(
+        (p) =>
+          p.categorySlug === activeCategorySlug &&
+          !EXISTING_PROJECT_CATEGORY_SLUGS.includes(p.categorySlug)
+      ),
     [products, activeCategorySlug]
   );
 
@@ -211,7 +236,7 @@ export const HomePage: React.FC = () => {
                 {[
                   {
                     title: 'Explore Our Products',
-                    desc: 'Browse all 50 planned and live digital tools spanning documents, creative media, finance, audio-video, and developer utilities.',
+                    desc: 'Browse the 50-tool roadmap alongside existing Zunify projects such as DeepSocial and Zunify AI.',
                     href: '/products',
                     image: EDITORIAL_IMAGES.products,
                     alt: 'Overhead minimalist desk with laptop, smartphone, and notebook',
@@ -271,6 +296,75 @@ export const HomePage: React.FC = () => {
                       </div>
                     </div>
                   </Link>
+                ))}
+              </div>
+            </div>
+          </section>
+        );
+
+      case 'existing':
+        return (
+          <section key="existing" className="py-16 sm:py-24">
+            <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                <div className="max-w-2xl">
+                  <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#202124]">
+                    {title}
+                  </h2>
+                  <p className="mt-3 text-base sm:text-lg text-[#5F6368]">{subtitle}</p>
+                </div>
+                <Link
+                  to="/products"
+                  className="text-sm font-medium text-[#1A73E8] hover:underline whitespace-nowrap"
+                >
+                  Explore the full catalogue &rarr;
+                </Link>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {existingProducts.map((product) => (
+                  <article
+                    key={product.id}
+                    className="rounded-3xl border border-[#DADCE0] bg-white p-7 sm:p-8 flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="flex items-start justify-between gap-4">
+                        <ProductIcon
+                          iconKey={product.iconKey}
+                          accentColor={product.accentColor}
+                          secondaryColor={product.secondaryColor}
+                          name={product.name}
+                          size="lg"
+                        />
+                        <span className="text-xs font-medium text-[#5F6368]">
+                          {product.lifecycleStatus}
+                        </span>
+                      </div>
+                      <p className="mt-5 text-xs font-medium text-[#1A73E8]">
+                        {categories.find((category) => category.slug === product.categorySlug)?.name}
+                      </p>
+                      <h3 className="mt-2 font-display text-2xl font-semibold text-[#202124]">
+                        {product.name}
+                      </h3>
+                      {product.slug === 'zunify-ai' && (
+                        <p className="mt-1 text-sm font-medium text-[#0F766E]">Assistant identity: Naira 1.1</p>
+                      )}
+                      <p className="mt-3 text-base text-[#5F6368] leading-relaxed">
+                        {product.tagline}
+                      </p>
+                      <p className="mt-2 text-sm text-[#5F6368] leading-relaxed">
+                        {product.shortDescription}
+                      </p>
+                    </div>
+                    <div className="mt-7 pt-5 border-t border-[#F1F3F4]">
+                      <Link
+                        to={`/products/${product.slug}`}
+                        className="inline-flex items-center gap-2 text-sm font-medium text-[#1A73E8] hover:underline"
+                      >
+                        Explore project <ArrowRight className="w-4 h-4" />
+                      </Link>
+                    </div>
+                  </article>
                 ))}
               </div>
             </div>
@@ -407,7 +501,7 @@ export const HomePage: React.FC = () => {
                   to="/products"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#1A73E8] text-white text-sm font-medium hover:bg-[#1557B0] transition-colors whitespace-nowrap shrink-0 self-start lg:self-auto"
                 >
-                  <span>View all {products.length} products</span>
+                  <span>View full product catalogue</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
@@ -418,7 +512,7 @@ export const HomePage: React.FC = () => {
                 aria-label="Product categories"
                 className="flex flex-wrap items-center gap-2 mb-8 pb-2"
               >
-                {categories.map((cat) => {
+                {roadmapCategories.map((cat) => {
                   const active = cat.slug === activeCategorySlug;
                   return (
                     <button
@@ -499,8 +593,8 @@ export const HomePage: React.FC = () => {
                     </h3>
                     <p className="mt-2 text-[15px] text-[#5F6368] leading-relaxed">
                       Products appear in Available Now only after completing verification and
-                      publishing an active official URL. Explore our 50 upcoming products and
-                      register for launch notifications.
+                      publishing an active official URL. Explore our 50-tool roadmap or visit the
+                      separate DeepSocial and Zunify AI project pages.
                     </p>
                   </div>
                   <Link
