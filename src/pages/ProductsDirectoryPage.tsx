@@ -42,14 +42,14 @@ export const ProductsDirectoryPage: React.FC<ProductsDirectoryPageProps> = ({ mo
       ? 'Available Now — About Zunify'
       : mode === 'category' && currentCategory
         ? `${currentCategory.name} — About Zunify Products`
-        : 'All 50 Products — About Zunify';
+        : 'All Products — About Zunify';
 
   const pageSubtitle =
     mode === 'available'
       ? 'Verified Zunify products currently live and available for public use.'
       : mode === 'category' && currentCategory
         ? currentCategory.description
-        : 'Explore the complete Zunify technology ecosystem across documents, creative media, finance, audio-video, and developer utilities.';
+        : 'Explore the complete Zunify ecosystem: the 50-tool roadmap, DeepSocial, and Zunify AI with Naira 1.1.';
 
   useDocumentMeta({
     title: pageTitle,
