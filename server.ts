@@ -16,7 +16,7 @@ import {
   searchPublicCatalog,
   validateLifecycleTransition,
   validatePublicHttpUrl,
-} from './src/lib/domain';
+} from './src/lib/domain.js';
 import {
   PRODUCT_LIFECYCLE_STATUSES,
   PUBLISHING_STATUSES,
@@ -33,7 +33,7 @@ import {
   type ProductPlatformSlug,
   type RedirectRule,
   type RoadmapItem,
-} from './src/shared/types';
+} from './src/shared/types.js';
 import {
   getCronSecret,
   getEnvAudit,
@@ -41,7 +41,7 @@ import {
   getSiteUrl,
   getUploadthingToken,
   isProductionRuntime,
-} from './src/server/env';
+} from './src/server/env.js';
 import {
   attachNeonAuthContext,
   bootstrapSuperAdmin,
@@ -55,7 +55,7 @@ import {
   timingSafeSecretMatch,
   verifySameOriginMutation,
   type AuthedRequest,
-} from './src/server/auth';
+} from './src/server/auth.js';
 import {
   checkNeonDatabaseHealth,
   deleteArticleDb,
@@ -93,15 +93,15 @@ import {
   upsertRedirectDb,
   upsertRoadmapDb,
   upsertUserProfileDb,
-} from './src/server/store';
+} from './src/server/store.js';
 import {
   createUploadthingExpressRouter,
   deleteFileFromUploadthing,
   generatePrivateAssetSignedUrl,
   getUploadthingStatus,
   uploadFileToUploadthing,
-} from './src/server/uploadthing';
-import { ensureNeonDatabaseReady } from './src/db/ensureReady';
+} from './src/server/uploadthing.js';
+import { ensureNeonDatabaseReady } from './src/db/ensureReady.js';
 
 const PORT = Number(process.env.PORT || 3000);
 
