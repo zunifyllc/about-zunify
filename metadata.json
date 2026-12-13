@@ -1,6 +1,6 @@
 {
   "name": "About Zunify",
-  "description": "Official corporate website and 50-product technology ecosystem for Zunify LLC. Building technology for everyone.",
+  "description": "Official Zunify LLC website featuring its 50-tool roadmap, DeepSocial, and Zunify AI with Naira 1.1.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
