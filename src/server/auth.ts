@@ -8,15 +8,15 @@ import {
   type NeonAuthServer,
   type RequestContext,
 } from '@neondatabase/auth/server';
-import type { AdminPermission, AdminRole, AdminUserProfile } from '../shared/types';
-import { hasPermission } from '../lib/domain';
+import type { AdminPermission, AdminRole, AdminUserProfile } from '../shared/types.js';
+import { hasPermission } from '../lib/domain.js';
 import {
   getAdminEmail,
   getBootstrapSecret,
   getNeonAuthConfig,
   getSiteUrl,
   isProductionRuntime,
-} from './env';
+} from './env.js';
 import {
   findUserProfileByEmail,
   findUserProfileByNeonAuthId,
@@ -25,7 +25,7 @@ import {
   markSuperAdminBootstrapCompletedDb,
   recordAuditLogDb,
   upsertUserProfileDb,
-} from './store';
+} from './store.js';
 
 export interface AuthenticatedAdmin {
   id: string;
