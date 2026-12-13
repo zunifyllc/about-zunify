@@ -1,0 +1,2120 @@
+# ABOUT ZUNIFY — OFFICIAL CORPORATE WEBSITE & 50-PRODUCT ECOSYSTEM
+
+## 1. Project Overview
+
+Build a complete, premium, production-ready corporate technology website for **Zunify LLC**, inspired by the design quality, simplicity, navigation, product presentation, and corporate structure of https://about.google/.
+
+Website Name: About Zunify
+
+Company Name: Zunify LLC
+
+Production Domain: https://about.zunify.site
+
+GitHub Repository: about-zunify
+
+Official Email: zunifytechllc@gmail.com
+
+Primary Tagline: Building technology for everyone.
+
+Secondary Tagline: 50 Products. Endless Possibilities. One Zunify.
+
+This website will serve as the official corporate platform for Zunify's growing technology ecosystem, showcasing available products, upcoming products, websites, Android applications, browser extensions, digital tools, innovations, company information, announcements, and future developments.
+
+The website must look and feel like the official website of a major international technology company, not a generic software agency, SaaS landing page, or ordinary WordPress website.
+
+Study the following design references before implementation:
+
+- https://about.google/
+- https://about.google/products/
+- https://about.google/company-info/
+- https://about.google/company-info/our-story/
+- https://about.google/company-info/commitments/
+
+Closely follow the reference website's design philosophy, content hierarchy, generous whitespace, editorial layouts, navigation experience, product discovery, and responsive behavior.
+
+Create original Zunify branding, illustrations, product logos, written content, and visual assets. Do not copy Google's protected assets, trademarks, or source code.
+
+---
+
+## 2. Mandatory Technology Stack
+
+Use the established Zunify development architecture:
+
+- Next.js 16 App Router
+- React 19
+- Strict TypeScript
+- Tailwind CSS v4
+- Neon PostgreSQL
+- Drizzle ORM
+- Drizzle Kit
+- Official Neon Auth
+- Uploadthing
+- Zod
+- React Hook Form
+- Lucide React Icons
+- TipTap rich text editor
+- Next.js Server Components
+- Next.js Server Actions
+- Next.js Route Handlers
+- Vitest
+- Playwright
+- GitHub
+- Vercel
+
+Use compatible, stable dependency versions.
+
+### Mandatory Infrastructure Restrictions
+
+- Do not use Firebase.
+- Do not use Supabase.
+- Do not use Clerk.
+- Do not use Auth0.
+- Do not use MongoDB.
+- Do not use Google Cloud SQL.
+- Do not use Cloudinary.
+- Do not use Cloudflare R2.
+- Do not use Amazon S3.
+- Do not introduce paid API dependencies.
+- Do not require Gemini API keys.
+- Do not create unnecessary external service dependencies.
+- Do not use localStorage as the production database.
+- Do not use static JSON files as the production content source.
+- Do not create a custom authentication system instead of Neon Auth.
+
+Neon PostgreSQL must be the primary database.
+
+Neon Auth must handle authentication.
+
+Uploadthing must handle permanent media and file storage.
+
+Create a dedicated database for About Zunify. Do not modify databases belonging to other Zunify projects.
+
+---
+
+## 3. Website Design and Branding
+
+Create an international corporate visual identity inspired by About Google.
+
+### Design Philosophy
+
+- Clean white backgrounds.
+- Large editorial headlines.
+- Generous whitespace.
+- Premium typography.
+- Original colorful product logos.
+- Beautiful technology illustrations.
+- Large product showcases.
+- Rounded image containers.
+- Minimal borders.
+- Subtle animations.
+- Professional photography.
+- Consistent visual hierarchy.
+- Responsive content grids.
+- Clean and accessible navigation.
+
+Avoid generic AI-generated SaaS layouts, excessive gradients, glassmorphism, excessive shadows, neon effects, unnecessary badges, and repetitive dashboard-style cards on public pages.
+
+### Suggested Color System
+
+- Primary Blue: #1A73E8
+- Primary Text: #202124
+- Secondary Text: #5F6368
+- Background: #FFFFFF
+- Secondary Background: #F8F9FA
+- Border: #DADCE0
+- Green: #34A853
+- Yellow: #FBBC04
+- Red: #EA4335
+
+Use these as starting design tokens while establishing a distinctive Zunify identity.
+
+### Typography
+
+Use a premium, modern, accessible sans-serif font.
+
+Use large editorial typography on public pages and compact functional typography inside the administrative dashboard.
+
+### Responsive Design
+
+Support:
+
+- 320px
+- 360px
+- 390px
+- 768px
+- 1024px
+- 1280px
+- 1440px
+- 1920px
+
+Ensure there is no horizontal overflow, clipped content, overlapping navigation, or broken mobile layout.
+
+---
+
+## 4. Official Header and Navigation
+
+Create a premium sticky corporate header.
+
+### Left Side
+
+- Official Zunify logo
+- About Zunify wordmark
+
+### Main Navigation
+
+- About
+- Products
+- Innovation
+- Commitments
+- News
+
+### Right Side
+
+- Search icon
+- Zunify Products Launcher
+- Contact link
+
+### Products Dropdown
+
+- All Products
+- Available Now
+- Coming Soon
+- Websites
+- Web Applications
+- Android Applications
+- Browser Extensions
+- PDF & Documents
+- Image & Creative
+- Calculators & Finance
+- Video & Audio
+- Developer & Utilities
+
+### About Dropdown
+
+- About Zunify
+- Our Story
+- Mission and Vision
+- Leadership
+- Our Technology
+- Careers
+- Contact Us
+
+### Innovation Dropdown
+
+- Zunify Labs
+- Upcoming Products
+- Product Roadmap
+- Research and Development
+- Experiments
+
+### Commitments Dropdown
+
+- User Privacy
+- Digital Accessibility
+- Responsible Technology
+- Security
+- Technology for Everyone
+
+Implement accessible desktop dropdown navigation and a responsive mobile navigation drawer.
+
+All navigation items must be manageable from the admin panel.
+
+---
+
+## 5. Zunify Products Launcher
+
+Create a product launcher accessible from the header using a nine-dot grid icon.
+
+When clicked, display a beautiful responsive product launcher containing:
+
+- Product icon
+- Product name
+- Product availability
+- Direct link to the official product or its informational page
+
+Features:
+
+- Database-driven content
+- Featured products
+- Search within products
+- Scrollable product grid
+- Product grouping
+- View All Products button
+- Keyboard accessibility
+- Mobile responsiveness
+
+Administrators must be able to control which products appear, their ordering, visibility, and destination links.
+
+---
+
+## 6. Official Homepage
+
+Create a visually outstanding corporate homepage.
+
+### Section 1 — Main Corporate Hero
+
+Headline:
+
+Building technology for everyone.
+
+Supporting description:
+
+At Zunify, we create innovative digital products and powerful online tools that make everyday technology simpler, smarter, and more accessible to everyone.
+
+Buttons:
+
+- Explore our products
+- Discover Zunify
+
+Create a beautiful, original hero illustration showcasing the Zunify technology ecosystem.
+
+Use professionally designed visual assets rather than generic empty shapes or placeholder graphics.
+
+### Section 2 — Explore Our Ecosystem
+
+Create four large editorial navigation cards:
+
+- Explore Our Products
+- Innovation at Zunify
+- What's Coming Next
+- Our Commitments
+
+Each card must feature original imagery, meaningful descriptions, and functional navigation.
+
+### Section 3 — Featured Products
+
+Display administratively selected products.
+
+Every featured product includes:
+
+- Product logo
+- Product name
+- Product description
+- Product screenshot or illustration
+- Availability status
+- Learn More button
+- Visit Product button, when available
+
+### Section 4 — Technology for Everyday Life
+
+Showcase how Zunify products can support:
+
+- Students
+- Professionals
+- Businesses
+- Developers
+- Creators
+- Families
+- Freelancers
+- Everyday internet users
+
+### Section 5 — Discover All 50 Products
+
+Create a beautiful product discovery grid organized into five major categories.
+
+Include category navigation, unique product icons, product descriptions, and status indicators.
+
+Add a View All Products button.
+
+### Section 6 — Available Now
+
+Automatically display products marked Live and approved for public release.
+
+Do not display unavailable products in this section.
+
+If no products have been approved as Live, display an appropriate editorial empty state.
+
+### Section 7 — Coming Soon
+
+Show upcoming products with:
+
+- Product logo
+- Concept illustration
+- Product introduction
+- Current development status
+- Expected launch date, if confirmed
+- Learn More button
+- Notify Me button
+
+### Section 8 — Innovation at Zunify
+
+Create a premium editorial section introducing:
+
+- Product research
+- Digital innovation
+- Browser-based processing
+- Accessible technology
+- Intelligent tools
+- Privacy-focused development
+- Future technologies
+
+### Section 9 — Latest From Zunify
+
+Display the latest published:
+
+- Product announcements
+- Technology articles
+- Company news
+- Product updates
+- Development milestones
+
+### Section 10 — Our Commitments
+
+Introduce Zunify's commitments to:
+
+- Accessibility
+- User privacy
+- Secure technology
+- Innovation
+- Responsible development
+- Affordable and accessible digital tools
+
+### Section 11 — Zunify in Numbers
+
+Display real database-generated statistics.
+
+Possible statistics:
+
+- Total products
+- Live products
+- Upcoming products
+- Product categories
+- Supported platforms
+- Published updates
+
+Do not fabricate users, downloads, revenue, awards, or customer statistics.
+
+### Section 12 — Newsletter
+
+Headline:
+
+Stay connected with Zunify.
+
+Allow visitors to subscribe to product launches, announcements, and company news.
+
+Store subscribers permanently in Neon PostgreSQL.
+
+### Section 13 — Corporate Footer
+
+Create a comprehensive, clean, multi-column corporate footer.
+
+All homepage sections must be editable, reorderable, and individually enabled or disabled through the admin panel.
+
+---
+
+## 7. Official 50-Product Inventory
+
+Seed exactly the following 50 initial products.
+
+These are the approved initial product names for the About Zunify ecosystem.
+
+Do not seed previously excluded business websites, unrelated existing projects, adult media platforms, previous agency projects, or other legacy products.
+
+Do not create additional initial product records beyond the following 50.
+
+### CATEGORY 01 — PDF & DOCUMENT PRODUCTS
+
+01. ZunifyPDF
+
+An all-in-one online PDF toolkit for managing, converting, editing, organizing, and optimizing PDF documents.
+
+02. ZunifyPDFCompress
+
+An online PDF compression tool designed to reduce PDF file sizes.
+
+03. ZunifyJPGtoPDF
+
+A simple online tool for converting JPG images into PDF documents.
+
+04. ZunifyPDFtoJPG
+
+An online tool for converting PDF document pages into JPG images.
+
+05. ZunifyPDFMerge
+
+An online PDF merging, splitting, and page organization tool.
+
+06. ZunifyScan
+
+A digital document scanning solution for transforming document photographs into clean digital documents.
+
+07. ZunifyOCR
+
+An image-to-text extraction tool using optical character recognition.
+
+08. ZunifyResume
+
+A professional resume and CV-building platform with customizable templates.
+
+09. ZunifyInvoice
+
+A professional invoice, quotation, and receipt generation platform.
+
+10. ZunifySign
+
+An electronic signature creation and document-signing utility. Do not make unsupported claims about legally certified digital signatures.
+
+### CATEGORY 02 — IMAGE & CREATIVE PRODUCTS
+
+11. ZunifyConvert
+
+A universal image format conversion platform.
+
+12. ZunifyCompress
+
+An online image compression and optimization tool.
+
+13. ZunifyResize
+
+A professional image resizing, cropping, and dimension adjustment tool.
+
+14. ZunifyRemoveBG
+
+An image background removal and transparency creation tool.
+
+15. ZunifyPassport
+
+A passport, visa, and identification photograph creation tool.
+
+16. ZunifyThumbnail
+
+A thumbnail design platform for video creators and digital publishers.
+
+17. ZunifyDesign
+
+An online graphic design and social media content creation platform.
+
+18. ZunifyIcon
+
+A favicon, website icon, and application icon generation platform.
+
+19. ZunifyPhoto
+
+A comprehensive online photo editing platform.
+
+20. ZunifyEnhance
+
+An image enhancement, optimization, and upscaling platform.
+
+### CATEGORY 03 — CALCULATOR & FINANCIAL PRODUCTS
+
+21. ZunifyAge
+
+An accurate age, birthday, and date calculation utility.
+
+22. ZunifyCalculator
+
+An all-in-one mathematical, scientific, and everyday calculator platform.
+
+23. ZunifyMortgage
+
+A mortgage payment, affordability, and repayment calculation tool.
+
+24. ZunifyLoan
+
+A loan repayment, interest, and EMI calculation platform.
+
+25. ZunifySalary
+
+A salary, hourly pay, overtime, and earnings calculation tool.
+
+26. ZunifyTax
+
+A country-specific income tax estimation and calculation platform.
+
+27. ZunifyInterest
+
+A compound interest, savings growth, and investment projection calculator.
+
+28. ZunifyGrade
+
+An educational GPA, percentage, and academic grade calculator.
+
+29. ZunifyFitness
+
+A fitness calculation platform featuring BMI and related wellness estimation utilities.
+
+30. ZunifyConstruct
+
+A construction material, area, volume, and project measurement calculation platform.
+
+### CATEGORY 04 — VIDEO & AUDIO PRODUCTS
+
+31. ZunifyVideoCompress
+
+An online video compression and optimization platform.
+
+32. ZunifyExtract
+
+A video-to-audio extraction and MP4-to-MP3 conversion utility.
+
+33. ZunifyVideoCut
+
+An online video trimming and cutting platform.
+
+34. ZunifyRingtone
+
+An audio cutting and personalized ringtone creation tool.
+
+35. ZunifyGIF
+
+A video-to-GIF conversion and animated GIF creation platform.
+
+36. ZunifyAudio
+
+An online audio conversion and format management platform.
+
+37. ZunifyScreen
+
+A browser-based screen recording platform.
+
+38. ZunifySpeech
+
+A text-to-speech generation platform.
+
+39. ZunifyVoice
+
+An online voice recording and basic audio management utility.
+
+40. ZunifySubtitle
+
+A subtitle editing, timing, and subtitle file conversion platform.
+
+### CATEGORY 05 — DEVELOPER & EVERYDAY UTILITY PRODUCTS
+
+41. ZunifyQR
+
+A QR code and barcode generation platform.
+
+42. ZunifyWords
+
+A word count, character count, and text analysis platform.
+
+43. ZunifyFonts
+
+A decorative text, typography, and stylish Unicode text generation platform.
+
+44. ZunifyTyping
+
+An online typing speed, accuracy, and practice platform.
+
+45. ZunifyDev
+
+A comprehensive developer utility platform featuring JSON formatting and other development tools.
+
+46. ZunifyPassword
+
+A privacy-focused secure password generation platform.
+
+47. ZunifySEO
+
+An SEO utility platform for generating metadata, structured data, and search optimization resources.
+
+48. ZunifyLink
+
+A link generation utility, including WhatsApp messaging links.
+
+49. ZunifyUnits
+
+A universal measurement and unit conversion platform.
+
+50. ZunifyTime
+
+An online timer, stopwatch, countdown, and time management platform.
+
+### Product Inventory Rules
+
+- Seed all 50 products into Neon PostgreSQL.
+- Create a unique slug for each product.
+- Create an original, visually distinctive icon for each product.
+- Write original short descriptions and detailed product introductions.
+- Add proposed features and intended use cases.
+- Clearly distinguish planned features from currently available features.
+- Set unverified products to Coming Soon initially.
+- Allow administrators to change statuses.
+- Do not invent launch dates.
+- Do not invent product URLs.
+- Do not invent application store links.
+- Do not invent customer statistics.
+- Do not claim products are operational without verification.
+- Do not build the 50 standalone tools within About Zunify.
+
+About Zunify is the central corporate information and product discovery platform. Individual products will be developed and deployed separately.
+
+The system must support unlimited future products without requiring source code changes.
+
+---
+
+## 8. Product Directory
+
+Create a professional directory at:
+
+/products
+
+The directory should resemble a premium technology company's product ecosystem.
+
+### Directory Controls
+
+- Search products
+- Filter by category
+- Filter by lifecycle status
+- Filter by product platform
+- Featured products
+- Available products
+- Coming soon products
+- Sort alphabetically
+- Sort by recently added
+- Grid view
+- List view
+
+### Product Categories
+
+- PDF & Documents
+- Image & Creative
+- Calculators & Finance
+- Video & Audio
+- Developer & Everyday Utilities
+
+### Product Platforms
+
+- Website
+- Web Application
+- Android Application
+- iOS Application
+- Chrome Extension
+- Firefox Extension
+- Microsoft Edge Extension
+- Desktop Application
+- Progressive Web Application
+
+A product may support multiple platforms.
+
+### Product Card
+
+Each product card must display:
+
+- Original product logo
+- Product name
+- Short description
+- Category
+- Lifecycle status
+- Supported platforms
+- Learn More button
+- Visit Product button when officially available
+
+Use URL-based filters and SEO-friendly category pages.
+
+---
+
+## 9. Dedicated Product Pages
+
+Create dynamic product pages:
+
+/products/[slug]
+
+Generate a separate informational landing page for each of the 50 products.
+
+Every product page must support:
+
+- Product logo
+- Product name
+- Tagline
+- Hero artwork
+- Product availability
+- Introduction
+- Detailed overview
+- Key features
+- Planned features
+- Benefits
+- Intended audience
+- Screenshots
+- Product gallery
+- Promotional video
+- Supported platforms
+- System requirements
+- Official website
+- Application download links
+- Browser extension store links
+- Product release history
+- Frequently asked questions
+- Product updates
+- Related products
+- Support information
+- Privacy policy link
+- Terms link
+- Share product functionality
+
+### Live Product
+
+Display:
+
+- Available Now status
+- Visit Product button
+- Download buttons where applicable
+
+### Upcoming Product
+
+Display:
+
+- Coming Soon status
+- Planned product capabilities
+- Development information
+- Notify Me button
+- Related available products
+
+Do not display broken, empty, fake, or placeholder product links.
+
+Every product added from the admin panel must automatically receive its own route and SEO metadata.
+
+---
+
+## 10. Product Lifecycle Management
+
+Implement a complete lifecycle management system.
+
+Supported statuses:
+
+- Planned
+- Research
+- In Development
+- Alpha
+- Beta
+- Coming Soon
+- Live
+- Maintenance
+- Discontinued
+- Archived
+
+Maintain separate publishing statuses:
+
+- Draft
+- Pending Review
+- Scheduled
+- Published
+- Private
+- Archived
+
+Administrators must be able to:
+
+- Change product status
+- Update product descriptions
+- Add verified live URLs
+- Set launch dates
+- Add release announcements
+- Publish and unpublish products
+- Feature products
+- Change product ordering
+- Change category
+- Manage supported platforms
+- Control product launcher visibility
+- Manage product relationships
+
+Record lifecycle status history and administrative actions.
+
+Do not automatically change a product to Live merely because its expected launch date has passed.
+
+---
+
+## 11. Coming Soon Portal
+
+Create:
+
+/coming-soon
+
+Display all approved upcoming products.
+
+Include:
+
+- Product logos
+- Concept illustrations
+- Development statuses
+- Planned capabilities
+- Product roadmaps
+- Launch announcements
+- Notify Me functionality
+
+Allow users to subscribe to individual products.
+
+Store registrations in Neon PostgreSQL.
+
+Prevent duplicate subscriptions.
+
+Support consent management and unsubscribe functionality.
+
+Only display launch countdowns when an actual launch date has been approved.
+
+---
+
+## 12. Websites, Applications and Extensions
+
+Create separate directories:
+
+/websites
+
+/apps
+
+/apps/android
+
+/apps/ios
+
+/extensions
+
+/extensions/chrome
+
+/extensions/firefox
+
+/extensions/edge
+
+/desktop
+
+/pwa
+
+Each directory must automatically display relevant products and supported platforms from the database.
+
+Do not create fake application packages, fake APK files, or fake browser extension listings.
+
+Create appropriate empty states when no products are available for a particular platform.
+
+Allow administrators to add future:
+
+- Websites
+- Android applications
+- iOS applications
+- APK releases
+- Chrome extensions
+- Firefox extensions
+- Microsoft Edge extensions
+- Desktop applications
+- Progressive Web Applications
+
+---
+
+## 13. Innovation and Zunify Labs
+
+Create:
+
+/innovation
+
+/innovation/labs
+
+/innovation/research
+
+/innovation/experiments
+
+/innovation/roadmap
+
+Showcase future Zunify technologies, experimental products, product research, and upcoming digital solutions.
+
+Create a database-driven public product roadmap.
+
+Support:
+
+- Planned developments
+- Development milestones
+- Product releases
+- Future research
+- Experiment announcements
+- Completed milestones
+
+Only publish approved public information.
+
+---
+
+## 14. Company Information
+
+Create comprehensive company pages:
+
+/about
+
+/about/our-story
+
+/about/mission
+
+/about/leadership
+
+/about/technology
+
+/about/careers
+
+/about/contact
+
+### About Zunify
+
+Write an original company introduction describing Zunify LLC as a technology company focused on useful, accessible digital products and online tools.
+
+### Mission
+
+To make powerful digital technology accessible, useful, and simple for everyone.
+
+### Vision
+
+To build a connected ecosystem of innovative digital products that empower individuals, creators, developers, and businesses worldwide.
+
+### Leadership
+
+Create configurable leadership profiles.
+
+Initial draft names:
+
+- Naira Mustafa
+- Muhammad Umar Efandi
+
+Allow administrators to configure photographs, biographies, official titles, social profiles, and responsibilities.
+
+Do not invent biographies, qualifications, ownership details, or official titles.
+
+### Careers
+
+Create a fully functional careers module.
+
+Support:
+
+- Job listings
+- Job categories
+- Job descriptions
+- Employment type
+- Location
+- Remote positions
+- Application forms
+- Private resume uploads
+- Application management
+
+Do not publish fictional vacancies.
+
+### Contact
+
+Create a functional contact form.
+
+Categories:
+
+- General Enquiries
+- Product Support
+- Business Partnerships
+- Media Enquiries
+- Career Enquiries
+- Feedback
+- Report a Problem
+
+Persist all submissions in Neon PostgreSQL.
+
+---
+
+## 15. Our Commitments
+
+Create:
+
+/commitments
+
+/commitments/privacy
+
+/commitments/security
+
+/commitments/accessibility
+
+/commitments/responsible-technology
+
+/commitments/digital-access
+
+Create original editorial pages explaining Zunify's principles and commitments.
+
+Do not claim certifications, compliance audits, environmental achievements, or legal guarantees without supporting evidence.
+
+---
+
+## 16. Newsroom and Blog
+
+Create:
+
+/news
+
+/news/[slug]
+
+/news/category/[slug]
+
+/newsroom
+
+/press
+
+Support:
+
+- Company announcements
+- Product announcements
+- Product launch articles
+- Product updates
+- Technology articles
+- Tutorials
+- Development milestones
+- Press releases
+
+Each article must support:
+
+- Title
+- Slug
+- Excerpt
+- Rich text editor
+- Featured image
+- Author
+- Categories
+- Tags
+- Reading time
+- Publication date
+- Updated date
+- Related products
+- Related articles
+- SEO title
+- SEO description
+- Keywords
+- Social share image
+- Draft status
+- Scheduled publication
+- Published status
+
+Use a properly sanitized TipTap rich text editor.
+
+Create an RSS feed at /feed.xml.
+
+---
+
+## 17. Global Website Search
+
+Build a complete global search system powered by PostgreSQL full-text search.
+
+Search across:
+
+- Products
+- Product categories
+- Websites
+- Applications
+- Extensions
+- Upcoming products
+- News articles
+- Company pages
+- Innovation pages
+
+Features:
+
+- Search suggestions
+- Debounced search
+- Keyboard navigation
+- Categorized search results
+- Highlighted matching text
+- Responsive search interface
+- Search empty states
+
+Do not introduce Algolia or paid search services.
+
+Never expose private or unpublished records through public search.
+
+---
+
+## 18. Enterprise Admin Panel
+
+Create a secure enterprise administration dashboard at:
+
+/admin
+
+The administration panel must control the entire website without requiring source code changes.
+
+### Dashboard Overview
+
+Display real database statistics:
+
+- Total Products
+- Live Products
+- Upcoming Products
+- Products in Development
+- Published Websites
+- Android Applications
+- Browser Extensions
+- Published Articles
+- Draft Articles
+- Newsletter Subscribers
+- Product Subscribers
+- Contact Messages
+- Job Applications
+- Uploaded Media
+- Recent Administrative Activity
+
+### Admin Group 01 — Product Management
+
+- All Products
+- Add Product
+- Product Categories
+- Product Features
+- Product Platforms
+- Product Screenshots
+- Product Galleries
+- Product Releases
+- Product Downloads
+- Product FAQs
+- Product Relationships
+- Lifecycle Management
+- Upcoming Products
+- Product Roadmap
+- Featured Products
+
+### Admin Group 02 — Website Management
+
+- Homepage Builder
+- Homepage Sections
+- Hero Banners
+- Navigation Menus
+- Products Launcher
+- Footer Management
+- Static Pages
+- Company Information
+- Leadership Profiles
+- Commitments
+
+### Admin Group 03 — Innovation
+
+- Zunify Labs
+- Research
+- Experiments
+- Roadmap
+- Development Milestones
+- Innovation Articles
+
+### Admin Group 04 — Newsroom
+
+- All Articles
+- Create Article
+- Article Categories
+- Tags
+- Authors
+- Draft Articles
+- Scheduled Articles
+- Press Releases
+
+### Admin Group 05 — Media Management
+
+- Media Library
+- Media Folders
+- Product Logos
+- Corporate Branding
+- Product Screenshots
+- Hero Illustrations
+- Videos
+- Documents
+- Application Releases
+- Storage Management
+
+### Admin Group 06 — Audience Management
+
+- Newsletter Subscribers
+- Product Launch Subscribers
+- Contact Messages
+- Feedback
+- Careers
+- Job Applications
+
+### Admin Group 07 — SEO Management
+
+- Global SEO
+- Product SEO
+- Article SEO
+- Page SEO
+- Redirect Management
+- Sitemap Management
+- Robots.txt Settings
+- Search Engine Verification
+- Social Sharing Settings
+
+### Admin Group 08 — System Management
+
+- General Settings
+- Branding Settings
+- User Management
+- Roles and Permissions
+- Audit Logs
+- Database Health
+- Storage Health
+- Authentication Health
+- Scheduled Tasks
+- System Logs
+- Deployment Information
+
+All admin modules must have functional database-backed CRUD operations.
+
+Do not create decorative or non-functional administration pages.
+
+---
+
+## 19. Neon Auth and Access Control
+
+Use official Neon Auth integration.
+
+Public website browsing must not require authentication.
+
+Administrative access must require secure authentication and appropriate authorization.
+
+Implement:
+
+- Admin sign-in
+- Sign-out
+- Session management
+- Password reset when supported and configured
+- Protected admin routes
+- Server-side authentication
+- Role-based authorization
+- Secure cookies
+- Account management
+
+### Roles
+
+- Super Admin
+- Admin
+- Product Manager
+- Editor
+- Media Manager
+- Viewer
+
+Implement granular permissions.
+
+Administrative permissions must be enforced server-side.
+
+### Initial Administrator
+
+Email: zunifytechllc@gmail.com
+
+Create a secure one-time administrator bootstrap or role-grant mechanism.
+
+Never hardcode passwords in the repository.
+
+Prevent unrestricted public administrator registration.
+
+Do not grant administrator permissions solely because someone registers with a matching email address. Require verified identity and authorized bootstrap approval.
+
+---
+
+## 20. Neon PostgreSQL Database
+
+Create a normalized relational PostgreSQL database using Drizzle ORM.
+
+### Product Tables
+
+- products
+- product_categories
+- product_category_assignments
+- product_types
+- product_features
+- product_platforms
+- product_platform_assignments
+- product_media
+- product_links
+- product_releases
+- product_downloads
+- product_faqs
+- product_relationships
+- product_status_history
+- product_roadmap_items
+- product_subscriptions
+
+### Website Tables
+
+- site_settings
+- branding_settings
+- navigation_menus
+- navigation_items
+- homepage_sections
+- hero_banners
+- footer_sections
+- footer_links
+- pages
+- page_revisions
+- leadership_profiles
+- company_commitments
+
+### Innovation Tables
+
+- innovation_projects
+- research_projects
+- experiments
+- roadmap_items
+- milestones
+
+### Newsroom Tables
+
+- articles
+- article_categories
+- article_category_assignments
+- article_tags
+- tags
+- authors
+- article_revisions
+
+### Media Tables
+
+- media_assets
+- media_folders
+- media_usage
+- storage_cleanup_jobs
+
+### Audience Tables
+
+- newsletter_subscribers
+- newsletter_campaigns
+- newsletter_deliveries
+- contact_messages
+- contact_message_notes
+- feedback
+- job_listings
+- job_applications
+
+### Authorization Tables
+
+- user_profiles
+- roles
+- permissions
+- role_permissions
+- user_roles
+- audit_logs
+
+### SEO and System Tables
+
+- seo_metadata
+- redirects
+- search_documents
+- daily_analytics
+- system_events
+- scheduled_jobs
+- system_settings
+
+Adapt the schema to actual functional requirements and avoid redundant tables.
+
+Implement:
+
+- Primary keys
+- Foreign keys
+- Unique constraints
+- Appropriate indexes
+- Validated enum values
+- UTC timestamps
+- Transactional operations
+- Referential integrity
+- Safe deletion policies
+- Idempotent seed scripts
+- Safe database migrations
+
+Seed the 50 approved products and five categories.
+
+Seed original company page drafts.
+
+Seed administrative settings.
+
+Never reset existing production content during migrations or deployments.
+
+Do not manually overwrite Neon Auth-owned tables.
+
+---
+
+## 21. Uploadthing Integration
+
+Use Uploadthing as the exclusive permanent media and file storage service.
+
+Support uploads for:
+
+- Company logos
+- Product logos
+- Product screenshots
+- Product illustrations
+- Homepage images
+- Hero banners
+- Promotional videos
+- News images
+- Leadership photographs
+- Social sharing images
+- Favicons
+- Documents
+- Press kits
+- APK release files where supported
+- Private job application resumes
+
+### Media Library Features
+
+- Drag-and-drop upload
+- Multiple file upload
+- Upload progress
+- Image preview
+- Media search
+- File categories
+- Folder organization
+- Alt text editing
+- File replacement
+- Safe deletion
+- File size information
+- Media usage tracking
+- Public and private access management
+
+Store media metadata in Neon PostgreSQL.
+
+Validate file MIME types and file sizes.
+
+Protect upload endpoints with authorization.
+
+Keep private documents inaccessible to the public.
+
+Implement orphan-file cleanup and protect media currently referenced by published content.
+
+Do not store binary files directly in PostgreSQL.
+
+---
+
+## 22. Product Branding and Visual Assets
+
+Create an original branding system for all 50 products.
+
+Every product requires:
+
+- Unique product logo
+- Square product icon
+- Original visual identity
+- Product-specific color palette
+- Product hero illustration
+- Social share image
+- Product description
+- Feature illustrations where appropriate
+
+All product logos should feel like members of the same Zunify technology ecosystem while maintaining distinctive identities.
+
+Use original SVG illustrations and optimized image assets where appropriate.
+
+Do not use copyrighted Google product icons.
+
+### Corporate Assets
+
+Create:
+
+- Official About Zunify logo
+- Zunify corporate wordmark
+- Compact logo
+- Light logo
+- Dark logo
+- Corporate social share image
+- Brand guidelines
+
+Create and configure:
+
+- /favicon.ico
+- /favicon-16x16.png
+- /favicon-32x32.png
+- /apple-touch-icon.png
+- /android-chrome-192x192.png
+- /android-chrome-512x512.png
+- /og-image.png
+- /site.webmanifest
+
+Make corporate branding configurable through the admin panel.
+
+---
+
+## 23. SEO and Search Engine Optimization
+
+Implement enterprise-level technical SEO.
+
+Requirements:
+
+- Server-rendered public content
+- Dynamic page metadata
+- Unique SEO titles
+- Unique meta descriptions
+- Canonical URLs
+- Open Graph metadata
+- Twitter card metadata
+- Product-specific social share images
+- Semantic headings
+- Breadcrumbs
+- Internal linking
+- Image alt text
+- XML sitemap
+- Robots.txt
+- RSS feed
+- Permanent redirects
+- Custom 404 page
+- Correct HTTP response codes
+- Structured data
+
+Use appropriate Schema.org types:
+
+- Organization
+- WebSite
+- WebPage
+- CollectionPage
+- SoftwareApplication
+- MobileApplication
+- Article
+- NewsArticle
+- BreadcrumbList
+- JobPosting for genuine vacancies only
+
+Do not fabricate ratings, reviews, software availability, or pricing in structured data.
+
+### Dynamic Sitemap
+
+Create /sitemap.xml.
+
+Automatically include:
+
+- Homepage
+- Published product pages
+- Product category pages
+- Company pages
+- Innovation pages
+- Coming Soon pages
+- Published news articles
+- Approved platform directories
+
+Exclude:
+
+- Admin pages
+- Authentication pages
+- Private records
+- Draft pages
+- Internal search results
+- Administrative previews
+- Private media
+
+Automatically regenerate sitemap content when products or articles are published or unpublished.
+
+### Robots.txt
+
+Create /robots.txt.
+
+Configure appropriate crawl directives and sitemap location.
+
+### Google Search Console
+
+Support configurable Google verification metadata using:
+
+GOOGLE_SITE_VERIFICATION
+
+Do not invent a verification code.
+
+---
+
+## 24. Newsletter and Product Launch Notifications
+
+Implement complete subscription management.
+
+Support:
+
+- General newsletter subscription
+- Individual product launch subscriptions
+- Product update subscriptions
+- Duplicate prevention
+- Consent recording
+- Unsubscribe links
+- Subscriber management
+- Subscription analytics
+- CSV export
+- Campaign history
+
+Store all subscriptions in Neon PostgreSQL.
+
+Prepare an optional email delivery integration without requiring a paid provider.
+
+If email delivery has not been configured, maintain subscriptions and campaign drafts in the database and accurately report that email delivery is unavailable.
+
+Never display fake email delivery success.
+
+---
+
+## 25. Legal and Trust Pages
+
+Create:
+
+/privacy
+
+/terms
+
+/cookies
+
+/security
+
+/accessibility
+
+/responsible-technology
+
+/brand
+
+/support
+
+Write original, editable drafts based on implemented website functionality.
+
+Do not invent legal company registration information, certifications, office addresses, or unsupported regulatory claims.
+
+Provide appropriate privacy notices for:
+
+- Contact forms
+- Newsletter subscriptions
+- Product registrations
+- Administrative authentication
+- Media uploads
+- Job applications
+
+Require owner review before final legal publication.
+
+Do not include advertisements, popunders, social bar advertisements, or intrusive advertising scripts on this corporate website.
+
+About Zunify must remain a clean, professional corporate information platform.
+
+---
+
+## 26. Official Corporate Footer
+
+Create a beautiful multi-column footer.
+
+### Products
+
+- All Products
+- Available Now
+- Coming Soon
+- Websites
+- Applications
+- Extensions
+
+### Product Categories
+
+- PDF & Documents
+- Image & Creative
+- Calculators & Finance
+- Video & Audio
+- Developer & Utilities
+
+### Company
+
+- About Zunify
+- Our Story
+- Mission and Vision
+- Leadership
+- Careers
+- Contact
+
+### Innovation
+
+- Zunify Labs
+- Research
+- Experiments
+- Roadmap
+
+### Resources
+
+- Newsroom
+- Press
+- Support
+- Brand Assets
+
+### Trust
+
+- Privacy
+- Terms
+- Security
+- Accessibility
+- Responsible Technology
+
+Include configurable official social media links.
+
+Do not create fake social media profiles.
+
+Use the following exact initial footer credit:
+
+© 2026 About Zunify. | Develop By Naira Mustafa & M. Umar Efandi | Powered By Zunify LLC.
+
+---
+
+## 27. Environment Variables
+
+Create a documented .env.example containing:
+
+```env
+NEXT_PUBLIC_SITE_URL=https://about.zunify.site
+
+DATABASE_URL=
+
+NEON_AUTH_BASE_URL=
+
+NEON_AUTH_COOKIE_SECRET=
+
+UPLOADTHING_TOKEN=
+
+ADMIN_EMAIL=zunifytechllc@gmail.com
+
+ADMIN_BOOTSTRAP_SECRET=
+
+CRON_SECRET=
+
+GOOGLE_SITE_VERIFICATION=
+```
+
+Validate environment variables server-side.
+
+Generate cryptographically secure cookie and bootstrap secrets when required.
+
+Do not invent Neon connection strings, authentication URLs, or Uploadthing tokens.
+
+Do not commit real credentials to GitHub.
+
+Do not request Firebase, Cloud SQL, Gemini API, Supabase, Cloudinary, or unrelated infrastructure credentials.
+
+If production credentials are unavailable, complete all independent implementation work and identify the exact configuration requirements.
+
+---
+
+## 28. Performance Requirements
+
+Optimize public pages for excellent loading speed.
+
+Implement:
+
+- Next.js Image optimization
+- Responsive images
+- Modern image formats
+- Lazy loading below the fold
+- Optimized font loading
+- Server Components
+- Minimal client-side JavaScript
+- Efficient database queries
+- Static generation where appropriate
+- Safe cache revalidation
+- Pagination
+- Optimized animations
+- Proper caching headers
+
+Target strong Lighthouse performance, accessibility, best practices, and SEO scores.
+
+Do not report fabricated Lighthouse results.
+
+Keep the product directory fast as more products are added.
+
+---
+
+## 29. Accessibility
+
+Implement WCAG 2.2 AA-oriented accessibility practices.
+
+Include:
+
+- Semantic HTML
+- Keyboard navigation
+- Visible focus indicators
+- Accessible dropdowns
+- Accessible mobile menus
+- Proper form labels
+- Accessible error messages
+- Appropriate color contrast
+- Alt text
+- Reduced-motion support
+- Screen reader support
+- Skip navigation links
+
+---
+
+## 30. Security
+
+Implement:
+
+- Server-side validation
+- Zod schemas
+- Role-based access control
+- Secure session handling
+- CSRF protection where applicable
+- XSS prevention
+- Rich text sanitization
+- Parameterized database queries
+- Secure file uploads
+- Rate limiting
+- Spam prevention
+- Security headers
+- Content Security Policy
+- URL validation
+- SSRF protection for external availability checks
+- Audit logging
+- Protected scheduled endpoints
+- Secure error handling
+- Secret redaction
+
+Never expose database credentials, authentication secrets, storage tokens, or internal stack traces.
+
+---
+
+## 31. Required Public Routes
+
+Implement at minimum:
+
+```text
+/
+/about
+/about/our-story
+/about/mission
+/about/leadership
+/about/technology
+/about/careers
+/about/careers/[slug]
+/about/contact
+
+/products
+/products/[slug]
+/products/category/[slug]
+/products/available
+
+/coming-soon
+
+/websites
+/apps
+/apps/android
+/apps/ios
+/extensions
+/extensions/chrome
+/extensions/firefox
+/extensions/edge
+/desktop
+/pwa
+
+/innovation
+/innovation/labs
+/innovation/research
+/innovation/experiments
+/innovation/roadmap
+
+/commitments
+/commitments/privacy
+/commitments/security
+/commitments/accessibility
+/commitments/responsible-technology
+/commitments/digital-access
+
+/news
+/news/[slug]
+/news/category/[slug]
+/newsroom
+/press
+
+/search
+/support
+/brand
+/privacy
+/terms
+/cookies
+/security
+/accessibility
+/responsible-technology
+
+/sign-in
+/forgot-password
+/admin
+
+/sitemap.xml
+/robots.txt
+/feed.xml
+/site.webmanifest
+
+/api/health
+/api/uploadthing
+```
+
+Create supporting admin routes and secure server endpoints.
+
+Do not create empty indexable routes merely to increase the page count.
+
+---
+
+## 32. System Health and Monitoring
+
+Create a functional /api/health endpoint.
+
+Provide an authenticated system health dashboard showing:
+
+- Database connection status
+- Neon Auth configuration
+- Uploadthing configuration
+- Storage health
+- Database migration status
+- Published product availability
+- Application version
+- Scheduled task status
+- Recent errors
+
+Use clear statuses:
+
+- Configured
+- Verified
+- Unverified
+- Healthy
+- Degraded
+- Unavailable
+
+Do not expose sensitive infrastructure information publicly.
+
+---
+
+## 33. Testing and Production Verification
+
+Complete actual implementation and verification.
+
+Run:
+
+```bash
+npm run typecheck
+npm run lint
+npm run test
+npm run build
+```
+
+Run Playwright browser tests.
+
+Verify:
+
+- Homepage
+- Navigation
+- Mobile navigation
+- Products launcher
+- All 50 seeded products
+- All 50 product detail routes
+- Product categories
+- Global search
+- Product filters
+- Coming Soon portal
+- Product lifecycle changes
+- Administrative authentication
+- Admin authorization
+- Product creation
+- Product editing
+- Product publishing
+- Product deletion safeguards
+- Uploadthing uploads
+- Media replacement
+- News publishing
+- Contact forms
+- Newsletter registration
+- Product subscriptions
+- Unsubscribe functionality
+- Database persistence
+- Sitemap
+- Robots.txt
+- RSS
+- SEO metadata
+- Responsive layouts
+- Accessibility
+- Production build
+
+Report actual PASS, FAIL, and BLOCKED results.
+
+Do not claim successful live database or storage testing when credentials were unavailable.
+
+Do not leave unresolved TypeScript errors, broken imports, dead buttons, fake forms, or unnecessary placeholder sections.
+
+---
+
+## 34. GitHub and Vercel Deployment
+
+Prepare the complete application for production deployment.
+
+GitHub repository: about-zunify
+
+Production URL: https://about.zunify.site
+
+Provide:
+
+- Production build configuration
+- Environment variable configuration
+- Neon database migration commands
+- Idempotent product seed commands
+- Neon Auth configuration
+- Uploadthing configuration
+- Admin bootstrap procedure
+- Vercel deployment configuration
+- Domain configuration
+- Rollback instructions
+
+Push to GitHub and deploy to Vercel when authorized access is available.
+
+Never invent deployment URLs or claim an unsuccessful deployment passed.
+
+---
+
+## 35. Required Documentation
+
+Create:
+
+- README.md
+- ARCHITECTURE.md
+- DATABASE_SCHEMA.md
+- ENVIRONMENT_VARIABLES.md
+- ADMIN_GUIDE.md
+- PRODUCT_MANAGEMENT_GUIDE.md
+- PRODUCT_INVENTORY.md
+- BRAND_GUIDELINES.md
+- DEPLOYMENT_GUIDE.md
+- SECURITY_REPORT.md
+- TEST_REPORT.md
+- ABOUT_ZUNIFY_COMPLETE_PROJECT_AUDIT.md
+
+Document the actual implemented functionality.
+
+---
+
+## 36. Final Execution Instructions
+
+Execute this complete development assignment autonomously.
+
+Do not repeatedly request approval for ordinary engineering decisions.
+
+Do not divide the assignment into unnecessary small prompts.
+
+Do not stop after completing the frontend.
+
+Complete all independent work in the current environment.
+
+Execute in the following order:
+
+1. Reference website design analysis.
+2. Application architecture.
+3. Corporate design system.
+4. Original Zunify branding.
+5. Database schema.
+6. Database migrations.
+7. Seed all 50 products.
+8. Generate original product icons and illustrations.
+9. Build the public homepage.
+10. Build the product directory.
+11. Build all 50 dynamic product pages.
+12. Build Coming Soon and product roadmap modules.
+13. Build application and extension directories.
+14. Build company and innovation pages.
+15. Build the newsroom.
+16. Implement Neon Auth.
+17. Build the enterprise admin panel.
+18. Integrate Uploadthing.
+19. Implement global search.
+20. Implement SEO.
+21. Implement security and accessibility.
+22. Complete testing.
+23. Complete production build.
+24. Prepare GitHub and Vercel deployment.
+25. Produce the final comprehensive audit.
+
+### Final Mandatory Rules
+
+- All 50 approved products must be included.
+- Previously excluded projects must not be included.
+- All products must be database-driven.
+- All product information must be editable from the admin panel.
+- New products must not require source code modifications.
+- Product lifecycle statuses must be configurable.
+- All public content must be manageable through the admin panel.
+- Neon PostgreSQL is mandatory.
+- Neon Auth is mandatory.
+- Uploadthing is mandatory.
+- No paid API dependencies.
+- No fake functionalities.
+- No mock-only CRUD operations.
+- No unsupported claims.
+- No advertisements.
+- No unnecessary infrastructure.
+- No hardcoded production credentials.
+
+The final report must include implemented routes, database tables, product inventory, administrative modules, authentication verification, storage verification, SEO verification, security verification, test results, build results, deployment status, and any remaining genuine blockers.
+
+The objective is to deliver About Zunify as a world-class, scalable corporate technology platform representing the complete 50-product Zunify ecosystem, with a level of design quality and professionalism comparable to About Google.
+
+Start complete implementation now.

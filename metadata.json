@@ -1,0 +1,6 @@
+{
+  "name": "About Zunify",
+  "description": "Official corporate website and 50-product technology ecosystem for Zunify LLC. Building technology for everyone.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

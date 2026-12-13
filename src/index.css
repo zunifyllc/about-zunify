@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-zunify-blue: #1A73E8;
+  --color-zunify-blue-hover: #1557B0;
+  --color-zunify-ink: #202124;
+  --color-zunify-muted: #5F6368;
+  --color-zunify-surface: #F8F9FA;
+  --color-zunify-border: #DADCE0;
+  --color-zunify-green: #34A853;
+  --color-zunify-yellow: #FBBC04;
+  --color-zunify-red: #EA4335;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: #202124;
+    background-color: #FFFFFF;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button, a, input, select, textarea {
+    outline-color: #1A73E8;
+  }
+
+  :focus-visible {
+    outline: 2px solid #1A73E8;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.editorial-prose p {
+  margin-bottom: 1.25rem;
+  line-height: 1.75;
+  color: #3C4043;
+}
+
+.editorial-prose h2 {
+  font-size: 1.625rem;
+  font-weight: 600;
+  color: #202124;
+  margin-top: 2.25rem;
+  margin-bottom: 0.875rem;
+  letter-spacing: -0.02em;
+}
+
+.editorial-prose h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #202124;
+  margin-top: 1.75rem;
+  margin-bottom: 0.625rem;
+}
+
+.editorial-prose ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 1.25rem;
+  color: #3C4043;
+}
+
+.editorial-prose li {
+  margin-bottom: 0.4rem;
+  line-height: 1.65;
+}
