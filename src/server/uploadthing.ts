@@ -1,9 +1,9 @@
 import path from 'node:path';
 import { createRouteHandler, createUploadthing, type FileRouter } from 'uploadthing/express';
 import { UTApi, UTFile, UploadThingError } from 'uploadthing/server';
-import { hasPermission } from '../lib/domain';
-import { resolveAdminFromRequest } from './auth';
-import { getUploadthingToken } from './env';
+import { hasPermission } from '../lib/domain.js';
+import { resolveAdminFromRequest } from './auth.js';
+import { getUploadthingToken } from './env.js';
 
 export const ALLOWED_PUBLIC_MIME_TYPES = new Set([
   'image/png',
