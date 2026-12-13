@@ -22,7 +22,7 @@ export const InnovationPage: React.FC<{
     overview: {
       title: 'Innovation at Zunify',
       subtitle:
-        'Exploring browser-first architecture, accessible interfaces, and privacy-focused engineering across 50 everyday products.',
+        'Exploring browser-first architecture, accessible interfaces, and privacy-focused engineering across the 50-tool roadmap and projects such as DeepSocial and Zunify AI.',
       path: '/innovation',
     },
     labs: {
