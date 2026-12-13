@@ -98,7 +98,7 @@ export const PlatformDirectoryPage: React.FC<PlatformDirectoryPageProps> = ({
               to="/products"
               className="px-6 py-3 rounded-full bg-[#1A73E8] text-white text-sm font-medium hover:bg-[#1557B0]"
             >
-              Browse all 50 products
+              Browse all products
             </Link>
             <Link
               to="/innovation/roadmap"
