@@ -18,7 +18,7 @@ import type {
   ProductSubscription,
   SearchResultItem,
   StaticPage,
-} from '../shared/types';
+} from '../shared/types.js';
 
 // --- Role-Based Access Control Matrix ---
 
