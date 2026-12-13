@@ -15,6 +15,20 @@ export default defineConfig(() => {
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
+        // Vercel serves public/** through its static CDN; Express static middleware
+        // is not used for these files. Clean previous generated bundles before Vite
+        // copies public/ into dist so old hashed assets cannot accumulate.
+        configResolved(): void {
+          const publicAssetsDir = path.resolve(__dirname, 'public/assets');
+          if (fs.existsSync(publicAssetsDir)) {
+            for (const entry of fs.readdirSync(publicAssetsDir)) {
+              if (entry !== 'aistudio') {
+                fs.rmSync(path.join(publicAssetsDir, entry), {recursive: true, force: true});
+              }
+            }
+          }
+          fs.rmSync(path.resolve(__dirname, 'public/src/assets'), {recursive: true, force: true});
+        },
         closeBundle(error?: Error): void {
           if (error) {
             return;
@@ -24,6 +38,21 @@ export default defineConfig(() => {
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+          }
+
+          // Publish Vite's hashed JS/CSS and unbundled source images to Vercel's
+          // public static directory so they are served by the CDN, not Express.
+          const distBundledAssets = path.resolve(distDir, 'assets');
+          const publicAssetsDir = path.resolve(__dirname, 'public/assets');
+          if (fs.existsSync(distBundledAssets)) {
+            fs.rmSync(publicAssetsDir, {recursive: true, force: true});
+            fs.cpSync(distBundledAssets, publicAssetsDir, {recursive: true, force: true});
+          }
+          if (fs.existsSync(distAssets)) {
+            const publicSrcAssets = path.resolve(__dirname, 'public/src/assets');
+            fs.rmSync(publicSrcAssets, {recursive: true, force: true});
+            fs.mkdirSync(path.dirname(publicSrcAssets), {recursive: true});
+            fs.cpSync(distAssets, publicSrcAssets, {recursive: true, force: true});
           }
         },
       },
