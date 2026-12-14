@@ -189,3 +189,121 @@ header.sticky nav a, header.sticky nav button { border-radius: 999px; }
 @media (prefers-reduced-motion: reduce) {
   a, button, input, select, textarea, [role="button"], .ds-prism { transition: none !important; }
 }
+
+
+/* =========================================================
+   ABOUT ZUNIFY — GLOBAL GLASS PRISM DESIGN SYSTEM
+   Applied to every public page, directory, card and footer.
+   ========================================================= */
+:root {
+  --prism-ink: #17242b;
+  --prism-muted: #63727a;
+  --prism-line: rgba(40, 73, 82, .105);
+  --prism-line-soft: rgba(40, 73, 82, .065);
+  --prism-surface: rgba(255, 255, 255, .74);
+  --prism-surface-strong: rgba(255, 255, 255, .88);
+  --prism-shadow: 0 12px 36px rgba(24, 48, 58, .055);
+  --prism-shadow-hover: 0 20px 54px rgba(24, 48, 58, .095);
+  --prism-radius: 22px;
+}
+html { background: #f5f9f8; scroll-behavior: smooth; }
+body { background: #f5f9f8; color: var(--prism-ink); -webkit-font-smoothing: antialiased; }
+#root { min-height: 100vh; background: transparent; }
+.min-h-screen.flex.flex-col.bg-white {
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(74, 222, 173, .075), transparent 32rem),
+    radial-gradient(ellipse at 94% 14%, rgba(125, 211, 252, .075), transparent 34rem),
+    linear-gradient(180deg, #f8fbfa 0%, #f5f9f8 52%, #f8fafb 100%) !important;
+}
+header.sticky {
+  background: rgba(250, 253, 252, .76) !important;
+  border-bottom: 1px solid var(--prism-line-soft) !important;
+  box-shadow: 0 6px 26px rgba(25, 51, 59, .045);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  backdrop-filter: blur(26px) saturate(165%);
+}
+header.sticky > div:first-of-type { min-height: 68px; }
+header.sticky nav a, header.sticky nav button {
+  border-radius: 999px;
+  transition: color .22s ease, background .22s ease, border-color .22s ease, transform .26s cubic-bezier(.2,.75,.25,1);
+}
+header.sticky nav button:hover, header.sticky nav a:hover {
+  background: rgba(16, 185, 129, .065);
+}
+header.sticky [role="region"],
+header.sticky .shadow-xl,
+header.sticky .backdrop-blur-2xl {
+  background: rgba(250, 253, 252, .9) !important;
+  border-color: var(--prism-line) !important;
+  box-shadow: 0 22px 60px rgba(25, 51, 59, .10);
+  -webkit-backdrop-filter: blur(28px) saturate(165%);
+  backdrop-filter: blur(28px) saturate(165%);
+}
+footer {
+  background: rgba(247, 251, 249, .84) !important;
+  border-color: var(--prism-line) !important;
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+footer [class*="border-"] { border-color: var(--prism-line-soft) !important; }
+
+/* Shared cards, tiles, content panels and directory surfaces */
+[class*="rounded-xl"][class*="border"],
+[class*="rounded-2xl"][class*="border"],
+[class*="rounded-3xl"][class*="border"],
+article[class*="rounded"],
+section [class*="rounded-2xl"][class*="bg-white"],
+section [class*="rounded-3xl"][class*="bg-white"] {
+  border-color: var(--prism-line) !important;
+  box-shadow: var(--prism-shadow);
+}
+[class*="rounded-xl"][class*="border"],
+[class*="rounded-2xl"][class*="border"],
+[class*="rounded-3xl"][class*="border"] {
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  backdrop-filter: blur(16px) saturate(130%);
+}
+[class*="bg-white"][class*="border"],
+[class*="bg-[#F8F9FA]"][class*="border"],
+[class*="bg-[#F8F9FA]"] {
+  background-color: rgba(255,255,255,.72) !important;
+}
+a[class*="rounded-2xl"], button[class*="rounded-2xl"],
+a[class*="rounded-xl"], button[class*="rounded-xl"] {
+  transition: transform .28s cubic-bezier(.2,.75,.25,1), box-shadow .28s ease,
+    border-color .24s ease, background-color .24s ease, color .2s ease;
+}
+a[class*="rounded-2xl"]:hover, button[class*="rounded-2xl"]:hover,
+a[class*="rounded-xl"]:hover, button[class*="rounded-xl"]:hover {
+  border-color: rgba(16,185,129,.22) !important;
+  box-shadow: var(--prism-shadow-hover);
+}
+input, textarea, select {
+  border-color: var(--prism-line) !important;
+  border-radius: 14px;
+  background: rgba(255,255,255,.78);
+  transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: rgba(16,185,129,.48) !important;
+  box-shadow: 0 0 0 4px rgba(16,185,129,.085);
+  background: rgba(255,255,255,.96);
+}
+hr, [class*="border-[#DADCE0]"], [class*="border-slate-200"],
+[class*="border-gray-200"], [class*="border-[#F1F3F4]"] {
+  border-color: var(--prism-line-soft) !important;
+}
+.ds-prism {
+  border: 1px solid rgba(255,255,255,.82) !important;
+  background: linear-gradient(138deg, rgba(255,255,255,.91), rgba(237,250,245,.78) 52%, rgba(229,246,241,.86));
+  box-shadow: 0 22px 68px rgba(12, 72, 54, .105), inset 0 1px 0 rgba(255,255,255,.96);
+}
+.ds-prism:hover { transform: translateY(-3px); box-shadow: 0 28px 76px rgba(12,72,54,.14), inset 0 1px 0 #fff; }
+.ds-screen { border-radius: 26px; }
+@media (prefers-reduced-motion: no-preference) {
+  main { animation: prismPageEnter .38s ease-out both; }
+  @keyframes prismPageEnter { from { opacity: .72; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
