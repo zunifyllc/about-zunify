@@ -86,7 +86,7 @@ export const Header: React.FC = () => {
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-[#DADCE0]"
+      className="sticky top-0 z-40 bg-white/80 backdrop-blur-xl border-b border-slate-200/60"
     >
       <a
         href="#main-content"
@@ -211,7 +211,7 @@ export const Header: React.FC = () => {
 
       {/* Expandable Search Bar */}
       {searchOpen && (
-        <div className="border-t border-[#DADCE0] bg-white">
+        <div className="border-t border-slate-200/60 bg-white/90 backdrop-blur-xl">
           <div className="max-w-[900px] mx-auto px-4 sm:px-6 py-4">
             <form onSubmit={handleSearchSubmit} className="flex items-center gap-3">
               <Search className="w-5 h-5 text-[#5F6368] shrink-0" aria-hidden="true" />
@@ -249,7 +249,7 @@ export const Header: React.FC = () => {
       {/* Desktop Dropdown Panel */}
       {openDropdown && (
         <div
-          className="hidden lg:block border-t border-[#DADCE0] bg-white shadow-lg"
+          className="hidden lg:block border-t border-slate-200/60 bg-white/90 backdrop-blur-2xl shadow-xl"
           role="region"
           aria-label={`${openDropdown} submenu`}
         >
@@ -332,7 +332,7 @@ export const Header: React.FC = () => {
 
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-[#DADCE0] bg-white max-h-[82vh] overflow-y-auto">
+        <div className="lg:hidden border-t border-slate-200/60 bg-white/95 backdrop-blur-2xl max-h-[82vh] overflow-y-auto">
           <nav aria-label="Mobile navigation" className="px-4 py-4 space-y-1">
             {navConfigs.map((item) =>
               item.hasDropdown && item.key ? (
