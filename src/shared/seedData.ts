@@ -1517,7 +1517,7 @@ const RAW_EXISTING_PRODUCTS: RawProductSeed[] = [
     tagline: 'A space for ideas, meaningful conversations and new connections.',
     shortDescription: 'Share stories, discover new ideas, and join a community built around meaningful conversations.',
     overview:
-      'DeepSocial is Zunify’s social product, created around the idea that people should have a welcoming space to share stories, discover new ideas, and build new connections. Its official positioning is simple: a space for ideas, meaningful conversations and new connections. This project is listed separately from the 50-tool roadmap; public access details will be added when its official product URL is confirmed.',
+      'DeepSocial is Zunify LLC’s fully developed social platform: a space for ideas, meaningful conversations and new connections. It brings people together to share, discover, and participate in a community experience. The live platform is available at https://deepsocial.zunify.site/home. A fuller product story and complete feature guide will be published here using the official product screenshots and confirmed feature list.',
     accentColor: '#7C3AED',
     secondaryColor: '#F3E8FF',
     iconKey: 'community',
@@ -1535,7 +1535,7 @@ const RAW_EXISTING_PRODUCTS: RawProductSeed[] = [
     ],
     faqs: [
       ['What is DeepSocial?', 'DeepSocial is Zunify’s social product: a space for ideas, meaningful conversations and new connections.'],
-      ['Can I access DeepSocial from this page?', 'This page introduces the project. An official public product URL has not yet been added to the About Zunify catalogue.'],
+      ['Can I access DeepSocial?', 'Yes. DeepSocial is live at https://deepsocial.zunify.site/home.'],
     ],
   },
   {
@@ -1784,7 +1784,12 @@ export function createInitialSeedData(): FullStoreSnapshot {
   });
 
   const existingProducts: Product[] = RAW_EXISTING_PRODUCTS.map((raw) => {
-    const lifecycleStatus = raw.slug === 'zunify-ai' ? ('Alpha' as const) : ('In Development' as const);
+    const lifecycleStatus =
+      raw.slug === 'zunify-ai'
+        ? ('Alpha' as const)
+        : raw.slug === 'deepsocial'
+          ? ('Live' as const)
+          : ('In Development' as const);
     return {
       id: `prod-${String(raw.num).padStart(2, '0')}`,
       slug: raw.slug,
@@ -1803,7 +1808,7 @@ export function createInitialSeedData(): FullStoreSnapshot {
       accentColor: raw.accentColor,
       secondaryColor: raw.secondaryColor,
       iconKey: raw.iconKey,
-      officialUrl: null,
+      officialUrl: raw.slug === 'deepsocial' ? 'https://deepsocial.zunify.site/home' : null,
       expectedLaunchDate: null,
       launchDateConfirmed: false,
       systemRequirements: 'Modern web browser (Chrome, Firefox, Safari, or Edge) on desktop or mobile.',
@@ -1835,8 +1840,14 @@ export function createInitialSeedData(): FullStoreSnapshot {
           changedAt: nowIso,
         },
       ],
-      seoTitle: `${raw.name} — About Zunify`,
-      seoDescription: raw.shortDescription,
+      seoTitle:
+        raw.slug === 'deepsocial'
+          ? 'DeepSocial — A Social Platform for Ideas & Community | About Zunify'
+          : `${raw.name} — About Zunify`,
+      seoDescription:
+        raw.slug === 'deepsocial'
+          ? 'Discover DeepSocial, Zunify LLC’s fully developed social platform for sharing ideas, meaningful conversations, and building community.'
+          : raw.shortDescription,
       createdAt: nowIso,
       updatedAt: nowIso,
     };
