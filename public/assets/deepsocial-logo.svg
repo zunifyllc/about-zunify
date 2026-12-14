@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 720" role="img" aria-labelledby="title desc">
+<title id="title">DeepSocial</title><desc id="desc">DeepSocial neon emerald wave logo on a dark circular field.</desc>
+<defs>
+ <radialGradient id="bg"><stop offset="0" stop-color="#06382a"/><stop offset=".72" stop-color="#001d17"/><stop offset="1" stop-color="#00130f"/></radialGradient>
+ <linearGradient id="mint" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b4ffe5"/><stop offset=".48" stop-color="#16e8a1"/><stop offset="1" stop-color="#00c987"/></linearGradient>
+ <linearGradient id="word" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#ffffff"/><stop offset=".47" stop-color="#ffffff"/><stop offset=".48" stop-color="#9dffd7"/><stop offset="1" stop-color="#00d98e"/></linearGradient>
+ <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<circle cx="360" cy="360" r="344" fill="url(#bg)" stroke="#00e99a" stroke-width="3" filter="url(#glow)"/>
+<g fill="none" stroke="url(#mint)" stroke-width="35" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
+ <path d="M214 205 C250 174 285 236 321 205 S392 174 428 205 S499 236 535 205"/>
+ <path d="M214 285 C250 254 285 316 321 285 S392 254 428 285 S499 316 535 285"/>
+ <path d="M214 365 C250 334 285 396 321 365 S392 334 428 365 S499 396 535 365"/>
+</g>
+<text x="360" y="500" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="82" font-weight="700" letter-spacing="-4" fill="url(#word)">DeepSocial</text>
+</svg>
