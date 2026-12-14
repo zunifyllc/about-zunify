@@ -189,7 +189,7 @@ export const HomePage: React.FC = () => {
                   {title || settings.heroHeadline}
                 </h1>
                 <p className="mt-6 text-lg sm:text-xl text-[#5F6368] leading-relaxed max-w-2xl mx-auto">
-                  {subtitle || settings.heroDescription}
+                  <span>Our </span><span className="font-semibold text-[#4285F4]">mission</span><span> is to organize the world's </span><span className="font-semibold text-[#EA4335]">information</span><span> and make it </span><span className="font-semibold text-[#34A853]">universally accessible</span><span> and </span><span className="font-semibold text-[#F9AB00]">useful</span><span>.</span>
                 </p>
                 <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
                   <Link
