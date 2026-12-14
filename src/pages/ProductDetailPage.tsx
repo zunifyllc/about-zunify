@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import { useZunify } from '../context/ZunifyContext';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
-import { ProductHeroArtwork, ProductIcon } from '../components/ProductIcon';
+import { ProductIcon } from '../components/ProductIcon';
 import { NotifyMeModal } from '../components/NotifyMeModal';
 import { isAvailableNowProduct } from '../lib/domain';
 
@@ -136,13 +136,13 @@ export const ProductDetailPage: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         <div className="lg:col-span-6">
           <div className="flex items-center gap-4">
-            <ProductIcon
-              iconKey={product.iconKey}
-              accentColor={product.accentColor}
-              secondaryColor={product.secondaryColor}
-              name={product.name}
-              size="lg"
-            />
+            {product.slug === 'deepsocial' ? (
+              <div className="w-20 h-20 rounded-2xl overflow-hidden ds-prism ds-green-glow shrink-0">
+                <img src="/assets/deepsocial-logo.webp" alt="DeepSocial official logo" className="w-full h-full object-cover" />
+              </div>
+            ) : (
+              <ProductIcon iconKey={product.iconKey} accentColor={product.accentColor} secondaryColor={product.secondaryColor} name={product.name} size="lg" />
+            )}
             <div>
               <div className="flex items-center gap-2 text-xs text-[#5F6368]">
                 <span>{category?.name ?? product.categorySlug}</span>
@@ -212,7 +212,39 @@ export const ProductDetailPage: React.FC = () => {
         </div>
 
         <div className="lg:col-span-6">
-          <ProductHeroArtwork product={product} />
+          {product.slug === 'deepsocial' ? (
+            <div className="relative">
+              <div className="absolute -inset-5 rounded-[2.5rem] bg-emerald-300/20 blur-3xl" />
+              <div className="ds-screen relative rounded-[2rem] p-5 sm:p-7 text-white ds-float">
+                <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-4">
+                  <div className="flex items-center gap-3">
+                    <img src="/assets/deepsocial-logo.webp" alt="" className="w-10 h-10 rounded-xl object-cover" />
+                    <div><p className="font-semibold tracking-tight">DeepSocial</p><p className="text-[11px] text-emerald-100/65">A community for meaningful conversations</p></div>
+                  </div>
+                  <span className="rounded-full border border-emerald-300/25 bg-emerald-300/10 px-3 py-1 text-[10px] text-emerald-200">LIVE PLATFORM</span>
+                </div>
+                <div className="grid grid-cols-[1fr_118px] gap-4 pt-5">
+                  <div className="space-y-3">
+                    <div className="rounded-2xl border border-white/10 bg-white/[.07] p-4">
+                      <div className="flex items-center gap-2"><div className="h-7 w-7 rounded-full bg-gradient-to-br from-emerald-200 to-emerald-500"/><div><div className="h-2 w-20 rounded-full bg-white/75"/><div className="mt-1.5 h-1.5 w-12 rounded-full bg-white/25"/></div></div>
+                      <div className="mt-4 space-y-2"><div className="h-2 w-full rounded-full bg-white/30"/><div className="h-2 w-[88%] rounded-full bg-white/20"/><div className="h-2 w-[64%] rounded-full bg-white/20"/></div>
+                      <div className="mt-4 flex gap-2"><span className="rounded-full bg-emerald-300/15 px-3 py-1 text-[10px] text-emerald-100">Conversation</span><span className="rounded-full bg-white/10 px-3 py-1 text-[10px] text-white/65">Community</span></div>
+                    </div>
+                    <div className="rounded-2xl border border-white/10 bg-white/[.05] p-4">
+                      <div className="flex items-center justify-between"><span className="text-xs font-medium text-white/80">Your profile</span><span className="text-[10px] text-emerald-200">Editable</span></div>
+                      <div className="mt-3 flex items-center gap-3"><div className="h-9 w-9 rounded-full bg-gradient-to-br from-emerald-200 via-teal-400 to-emerald-700"/><div className="flex-1"><div className="h-2 w-24 rounded-full bg-white/55"/><div className="mt-2 h-1.5 w-16 rounded-full bg-white/20"/></div></div>
+                    </div>
+                  </div>
+                  <div className="space-y-3">
+                    <div className="rounded-2xl border border-emerald-300/20 bg-emerald-300/[.09] p-3"><p className="text-[10px] text-emerald-100/65">PROFILE</p><div className="mt-3 h-12 w-12 rounded-full bg-gradient-to-br from-emerald-100 to-emerald-600"/><div className="mt-3 h-2 w-16 rounded-full bg-white/65"/><div className="mt-2 h-1.5 w-12 rounded-full bg-white/25"/></div>
+                    <div className="rounded-2xl border border-white/10 bg-white/[.06] p-3"><p className="text-[10px] text-white/55">CREATOR TOOLS</p><div className="mt-3 space-y-2"><div className="h-7 rounded-lg bg-white/10"/><div className="h-7 rounded-lg bg-white/10"/><div className="h-7 rounded-lg bg-white/10"/></div></div>
+                  </div>
+                </div>
+                <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-4 text-[10px] text-white/45"><span>Designed for sharing and discovery</span><span className="text-emerald-200">deepsocial.zunify.site</span></div>
+              </div>
+              <p className="relative mt-3 text-center text-xs text-[#64756f]">A visual product preview — explore the live platform for the actual interface.</p>
+            </div>
+          ) : <div className="rounded-3xl border border-slate-200/60 bg-white/70 p-5 shadow-sm"><ProductIcon iconKey={product.iconKey} accentColor={product.accentColor} secondaryColor={product.secondaryColor} name={product.name} size="lg" /></div>}
         </div>
       </div>
 
@@ -225,6 +257,48 @@ export const ProductDetailPage: React.FC = () => {
               Overview
             </h2>
             <p className="mt-4 text-base text-[#3C4043] leading-relaxed">{product.overview}</p>
+            {product.slug === 'deepsocial' && (
+              <div className="mt-10 space-y-10">
+                <div className="ds-prism rounded-[2rem] p-6 sm:p-9">
+                  <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
+                    <img src="/assets/deepsocial-logo.webp" alt="DeepSocial logo" className="w-28 h-28 rounded-3xl object-cover ds-green-glow" />
+                    <div><p className="text-xs font-semibold tracking-[.2em] uppercase text-emerald-700">A Zunify product · Live</p><h3 className="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900">A social space built around people and participation.</h3><p className="mt-3 text-sm leading-7 text-slate-600">DeepSocial brings profile expression, publishing and community participation together in one focused social experience.</p></div>
+                  </div>
+                </div>
+                <section>
+                  <p className="text-xs font-semibold tracking-[.18em] uppercase text-emerald-700">The experience</p>
+                  <h3 className="mt-2 text-2xl font-semibold text-[#202124]">From personal identity to shared conversations</h3>
+                  <p className="mt-3 text-base leading-7 text-[#5F6368]">A social platform is more than a timeline. It is the combination of identity, publishing, discovery and the systems that help a community participate responsibly. DeepSocial is designed around these connected layers: people shape their profiles, publish text updates, and take part in a shared community environment.</p>
+                </section>
+                <section>
+                  <p className="text-xs font-semibold tracking-[.18em] uppercase text-emerald-700">Platform capabilities</p>
+                  <h3 className="mt-2 text-2xl font-semibold text-[#202124]">The building blocks of DeepSocial</h3>
+                  <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {[
+                      ['Personal profiles','Manage profile information and personal presentation.'],
+                      ['Profile biography','Write and update a bio that introduces you to the community.'],
+                      ['Avatar and cover','Personalize the profile with avatar and cover imagery.'],
+                      ['Text publishing','Create and publish text-based community posts.'],
+                      ['Post management','Edit or delete your own published text posts.'],
+                      ['Permission checks','Server-side authorization checks help enforce who can perform protected actions.'],
+                      ['Administrative oversight','Admin workflows support management of official and community accounts.'],
+                      ['Audit trail','Administrative actions are recorded through audit logs for accountability.'],
+                    ].map(([title,description]) => <article key={title} className="ds-prism rounded-2xl p-5"><div className="mb-3 h-8 w-8 rounded-xl bg-emerald-500/10 text-emerald-700 flex items-center justify-center"><span className="text-sm">✦</span></div><h4 className="font-semibold text-slate-900">{title}</h4><p className="mt-2 text-sm leading-6 text-slate-600">{description}</p></article>)}
+                  </div>
+                </section>
+                <section>
+                  <p className="text-xs font-semibold tracking-[.18em] uppercase text-emerald-700">Built for responsible operation</p>
+                  <h3 className="mt-2 text-2xl font-semibold text-[#202124]">A platform experience with management in mind</h3>
+                  <p className="mt-3 text-base leading-7 text-[#5F6368]">Alongside the member-facing experience, DeepSocial includes administrative controls, server-side permission checks and audit logging. These foundations are important to operating a community product: actions need appropriate authorization, and administrative changes should be traceable.</p>
+                </section>
+                <section className="ds-screen rounded-[2rem] p-7 sm:p-9 text-white">
+                  <p className="text-xs font-semibold tracking-[.2em] uppercase text-emerald-200">Explore DeepSocial</p>
+                  <h3 className="mt-3 text-2xl sm:text-3xl font-semibold">See the platform in action.</h3>
+                  <p className="mt-3 max-w-xl text-sm leading-7 text-white/65">Visit the live DeepSocial experience to explore its current interface and community features directly.</p>
+                  <a href="https://deepsocial.zunify.site/home" target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 rounded-full bg-emerald-300 px-6 py-3 text-sm font-semibold text-emerald-950 hover:bg-emerald-200 transition-colors">Open DeepSocial <ArrowUpRight className="h-4 w-4"/></a>
+                </section>
+              </div>
+            )}
           </section>
 
           {/* Currently Available Features (Only if Live / marked available) */}
