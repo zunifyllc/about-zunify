@@ -138,7 +138,7 @@ export const ProductDetailPage: React.FC = () => {
           <div className="flex items-center gap-4">
             {product.slug === 'deepsocial' ? (
               <div className="w-20 h-20 rounded-2xl overflow-hidden ds-prism ds-green-glow shrink-0">
-                <img src="/assets/deepsocial-logo.webp" alt="DeepSocial official logo" className="w-full h-full object-cover" />
+                <img src="/assets/deepsocial-logo.svg" alt="DeepSocial official logo" className="w-full h-full object-cover" />
               </div>
             ) : (
               <ProductIcon iconKey={product.iconKey} accentColor={product.accentColor} secondaryColor={product.secondaryColor} name={product.name} size="lg" />
@@ -218,7 +218,7 @@ export const ProductDetailPage: React.FC = () => {
               <div className="ds-screen relative rounded-[2rem] p-5 sm:p-7 text-white ds-float">
                 <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-4">
                   <div className="flex items-center gap-3">
-                    <img src="/assets/deepsocial-logo.webp" alt="" className="w-10 h-10 rounded-xl object-cover" />
+                    <img src="/assets/deepsocial-logo.svg" alt="" className="w-10 h-10 rounded-xl object-cover" />
                     <div><p className="font-semibold tracking-tight">DeepSocial</p><p className="text-[11px] text-emerald-100/65">A community for meaningful conversations</p></div>
                   </div>
                   <span className="rounded-full border border-emerald-300/25 bg-emerald-300/10 px-3 py-1 text-[10px] text-emerald-200">LIVE PLATFORM</span>
@@ -261,7 +261,7 @@ export const ProductDetailPage: React.FC = () => {
               <div className="mt-10 space-y-10">
                 <div className="ds-prism rounded-[2rem] p-6 sm:p-9">
                   <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
-                    <img src="/assets/deepsocial-logo.webp" alt="DeepSocial logo" className="w-28 h-28 rounded-3xl object-cover ds-green-glow" />
+                    <img src="/assets/deepsocial-logo.svg" alt="DeepSocial logo" className="w-28 h-28 rounded-3xl object-cover ds-green-glow" />
                     <div><p className="text-xs font-semibold tracking-[.2em] uppercase text-emerald-700">A Zunify product · Live</p><h3 className="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900">A social space built around people and participation.</h3><p className="mt-3 text-sm leading-7 text-slate-600">DeepSocial brings profile expression, publishing and community participation together in one focused social experience.</p></div>
                   </div>
                 </div>
