@@ -625,13 +625,24 @@ export const HomePage: React.FC = () => {
                     >
                       <div>
                         <div className="flex items-center justify-between gap-3">
-                          <ProductIcon
-                            iconKey={product.iconKey}
-                            accentColor={product.accentColor}
-                            secondaryColor={product.secondaryColor}
-                            name={product.name}
-                            size="md"
-                          />
+                          {product.slug === 'deepsocial' ? (
+                            <div className="flex h-14 min-w-14 items-center justify-center rounded-2xl border border-emerald-200/50 bg-white/80 px-3 shadow-sm backdrop-blur-xl">
+                              <img
+                                src="/brand/deepsocial-logo.svg"
+                                alt="DeepSocial logo"
+                                className="h-9 w-auto max-w-[140px] object-contain"
+                                loading="eager"
+                              />
+                            </div>
+                          ) : (
+                            <ProductIcon
+                              iconKey={product.iconKey}
+                              accentColor={product.accentColor}
+                              secondaryColor={product.secondaryColor}
+                              name={product.name}
+                              size="md"
+                            />
+                          )}
                           <span className="text-xs font-medium text-[#188038]">Available Now</span>
                         </div>
                         <h3 className="mt-5 font-display text-xl font-semibold text-[#202124]">
