@@ -1899,8 +1899,8 @@ export function createInitialSeedData(): FullStoreSnapshot {
     {
       id: 'sec-discover50',
       key: 'discover50',
-      title: 'Discover all 50 products',
-      subtitle: '50 Products. Endless Possibilities. One Zunify.',
+      title: 'Discover our products',
+      subtitle: 'Hundreds Products. Endless Possibilities. One Zunify.',
       enabled: true,
       displayOrder: 6,
     },
@@ -2815,7 +2815,7 @@ export function createInitialSeedData(): FullStoreSnapshot {
     productionDomain: 'https://about.zunify.site',
     officialEmail: 'zunifytechllc@gmail.com',
     primaryTagline: 'Building technology for everyone.',
-    secondaryTagline: '50 Products. Endless Possibilities. One Zunify.',
+    secondaryTagline: 'Hundreds Products. Endless Possibilities. One Zunify.',
     heroHeadline: 'Building technology for everyone.',
     heroDescription:
       'At Zunify, we create innovative digital products and powerful online tools that make everyday technology simpler, smarter, and more accessible to everyone.',
