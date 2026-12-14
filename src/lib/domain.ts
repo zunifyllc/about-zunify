@@ -521,17 +521,30 @@ export function generateSitemapXml(
     '/responsible-technology',
   ];
 
-  const urls: { loc: string; lastmod?: string; priority: string }[] = staticPaths.map((p) => ({
+  const todayIso = new Date().toISOString().slice(0, 10);
+  const urls: { loc: string; lastmod?: string; changefreq?: string; priority: string }[] = staticPaths.map((p) => ({
     loc: `${cleanBase}${p}`,
-    priority: p === '/' ? '1.0' : '0.8',
+    lastmod: todayIso,
+    changefreq: p === '/' || p === '/products' || p === '/news' ? 'daily' : 'weekly',
+    priority: p === '/' ? '1.0' : p === '/products' ? '0.9' : '0.8',
   }));
 
   for (const cat of data.categories) {
-    urls.push({ loc: `${cleanBase}/products/category/${cat.slug}`, priority: '0.8' });
+    urls.push({
+      loc: `${cleanBase}/products/category/${cat.slug}`,
+      lastmod: todayIso,
+      changefreq: 'weekly',
+      priority: '0.85',
+    });
   }
 
   for (const c of data.commitments) {
-    urls.push({ loc: `${cleanBase}/commitments/${c.slug}`, priority: '0.7' });
+    urls.push({
+      loc: `${cleanBase}/commitments/${c.slug}`,
+      lastmod: todayIso,
+      changefreq: 'monthly',
+      priority: '0.7',
+    });
   }
 
   for (const product of data.products) {
@@ -539,7 +552,8 @@ export function generateSitemapXml(
     urls.push({
       loc: `${cleanBase}/products/${product.slug}`,
       lastmod: product.updatedAt.slice(0, 10),
-      priority: product.lifecycleStatus === 'Live' ? '0.9' : '0.7',
+      changefreq: 'weekly',
+      priority: product.lifecycleStatus === 'Live' ? '0.95' : '0.8',
     });
   }
 
@@ -548,14 +562,15 @@ export function generateSitemapXml(
     urls.push({
       loc: `${cleanBase}/news/${article.slug}`,
       lastmod: article.updatedAt.slice(0, 10),
-      priority: '0.7',
+      changefreq: 'weekly',
+      priority: '0.8',
     });
   }
 
   const entries = urls
     .map(
       (u) =>
-        `  <url>\n    <loc>${escapeXml(u.loc)}</loc>${u.lastmod ? `\n    <lastmod>${escapeXml(u.lastmod)}</lastmod>` : ''}\n    <priority>${u.priority}</priority>\n  </url>`
+        `  <url>\n    <loc>${escapeXml(u.loc)}</loc>${u.lastmod ? `\n    <lastmod>${escapeXml(u.lastmod)}</lastmod>` : ''}${u.changefreq ? `\n    <changefreq>${u.changefreq}</changefreq>` : ''}\n    <priority>${u.priority}</priority>\n  </url>`
     )
     .join('\n');
 
@@ -608,6 +623,7 @@ export function generateRobotsTxt(baseUrl: string, customPolicy?: string): strin
     'Disallow: /search',
     '',
     `Sitemap: ${cleanBase}/sitemap.xml`,
+    `# AI & LLM Discovery: ${cleanBase}/llms.txt`,
   ].join('\n');
 }
 

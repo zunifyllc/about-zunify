@@ -14,6 +14,9 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { ProductIcon } from '../components/ProductIcon';
 import { NotifyMeModal } from '../components/NotifyMeModal';
 import { isAvailableNowProduct } from '../lib/domain';
+import { getProductSeoProfile, isGenericSeoTitle } from '../shared/seoKeywords';
+
+const SITE_ORIGIN = 'https://' + 'about.zunify.site';
 
 export const ProductDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -52,26 +55,92 @@ export const ProductDetailPage: React.FC = () => {
     [platforms]
   );
 
-  useDocumentMeta({
-    title: product ? product.seoTitle : 'Product Not Found — About Zunify',
-    description: product
+  const seoProfile = useMemo(
+    () =>
+      product
+        ? getProductSeoProfile(product.slug, product.name, product.shortDescription)
+        : null,
+    [product]
+  );
+
+  const resolvedSeoTitle = product
+    ? isGenericSeoTitle(product.seoTitle, product.name) && seoProfile
+      ? seoProfile.seoTitle
+      : product.seoTitle
+    : 'Product Not Found — About Zunify';
+
+  const resolvedSeoDescription = product
+    ? product.seoDescription && product.seoDescription !== product.shortDescription
       ? product.seoDescription
-      : 'The requested Zunify product page could not be located.',
-    canonicalPath: product ? `/products/${product.slug}` : '/products',
-    jsonLd: product
-      ? {
-          '@context': 'https://schema.org',
-          '@type': 'SoftwareApplication',
-          name: product.name,
-          applicationCategory: category?.name ?? 'UtilitiesApplication',
-          description: product.shortDescription,
-          url: `https://about.zunify.site/products/${product.slug}`,
-          publisher: {
-            '@type': 'Organization',
-            name: 'Zunify LLC',
+      : seoProfile?.seoDescription || product.shortDescription
+    : 'The requested Zunify product page could not be located.';
+
+  const productJsonLd = useMemo(() => {
+    if (!product) return null;
+    const productUrl = `${SITE_ORIGIN}/products/${product.slug}`;
+    const graph: Record<string, unknown>[] = [
+      {
+        '@type': 'SoftwareApplication',
+        name: product.name,
+        applicationCategory: category?.name ?? 'UtilitiesApplication',
+        operatingSystem: 'Web, Android, iOS, Desktop',
+        description: resolvedSeoDescription,
+        url: productUrl,
+        image: `${SITE_ORIGIN}/assets/aistudio/Zunify_LLC_33bbaf8d.png`,
+        keywords: seoProfile?.keywords.join(', '),
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'USD',
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: 'Zunify LLC',
+          url: SITE_ORIGIN,
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'About Zunify', item: `${SITE_ORIGIN}/` },
+          { '@type': 'ListItem', position: 2, name: 'Products', item: `${SITE_ORIGIN}/products` },
+          ...(category
+            ? [
+                {
+                  '@type': 'ListItem',
+                  position: 3,
+                  name: category.name,
+                  item: `${SITE_ORIGIN}/products/category/${category.slug}`,
+                },
+                { '@type': 'ListItem', position: 4, name: product.name, item: productUrl },
+              ]
+            : [{ '@type': 'ListItem', position: 3, name: product.name, item: productUrl }]),
+        ],
+      },
+    ];
+    if (product.faqs.length > 0) {
+      graph.push({
+        '@type': 'FAQPage',
+        mainEntity: product.faqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
           },
-        }
-      : null,
+        })),
+      });
+    }
+    return { '@context': 'https://schema.org', '@graph': graph };
+  }, [product, category, resolvedSeoDescription, seoProfile]);
+
+  useDocumentMeta({
+    title: resolvedSeoTitle,
+    description: resolvedSeoDescription,
+    canonicalPath: product ? `/products/${product.slug}` : '/products',
+    keywords: seoProfile?.keywords,
+    ogImage: `${SITE_ORIGIN}/assets/aistudio/Zunify_LLC_33bbaf8d.png`,
+    jsonLd: productJsonLd,
   });
 
   if (!product) {
@@ -586,6 +655,66 @@ export const ProductDetailPage: React.FC = () => {
                   {rel.name}
                 </h3>
                 <p className="mt-1.5 text-sm text-[#5F6368] line-clamp-2">{rel.shortDescription}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Viral Share & Search Topics */}
+      {seoProfile && (
+        <section className="mt-14 pt-10 border-t border-[#DADCE0] flex flex-col gap-6">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-6 rounded-3xl bg-[#F8F9FA] border border-[#E8EAED]">
+            <div>
+              <h2 className="font-display text-lg font-semibold text-[#202124]">
+                Share {product.name} with your network
+              </h2>
+              <p className="mt-1 text-sm text-[#5F6368]">{seoProfile.viralHook}</p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <a
+                href={`https://wa.me/?text=${encodeURIComponent(`${seoProfile.viralHook} ${SITE_ORIGIN}/products/${product.slug}`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#25D366] text-white text-xs font-medium hover:opacity-90 transition-opacity"
+              >
+                WhatsApp
+              </a>
+              <a
+                href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(seoProfile.viralHook)}&url=${encodeURIComponent(`${SITE_ORIGIN}/products/${product.slug}`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#202124] text-white text-xs font-medium hover:opacity-90 transition-opacity"
+              >
+                Share on X
+              </a>
+              <a
+                href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`${SITE_ORIGIN}/products/${product.slug}`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0A66C2] text-white text-xs font-medium hover:opacity-90 transition-opacity"
+              >
+                LinkedIn
+              </a>
+              <button
+                type="button"
+                onClick={handleShare}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#DADCE0] bg-white text-[#202124] text-xs font-medium hover:bg-[#F1F3F4] transition-colors"
+              >
+                {copied ? 'Link Copied' : 'Copy Link'}
+              </button>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-medium text-[#5F6368] mr-1">Related topics:</span>
+            {seoProfile.keywords.map((kw) => (
+              <Link
+                key={kw}
+                to={`/search?q=${encodeURIComponent(kw)}`}
+                className="px-3 py-1 rounded-full text-xs text-[#3C4043] bg-[#F1F3F4] hover:bg-[#E8F0FE] hover:text-[#1A73E8] transition-colors"
+              >
+                {kw}
               </Link>
             ))}
           </div>

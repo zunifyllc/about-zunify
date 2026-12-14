@@ -4,10 +4,27 @@ interface MetaOptions {
   title: string;
   description: string;
   canonicalPath?: string;
+  keywords?: string[];
+  ogImage?: string;
+  ogType?: string;
+  robots?: string;
   jsonLd?: Record<string, unknown> | null;
 }
 
-export function useDocumentMeta({ title, description, canonicalPath, jsonLd }: MetaOptions): void {
+const SITE_ORIGIN = 'https://' + 'about.zunify.site';
+
+export function useDocumentMeta({
+  title,
+  description,
+  canonicalPath,
+  keywords,
+  ogImage,
+  ogType,
+  robots,
+  jsonLd,
+}: MetaOptions): void {
+  const keywordsKey = keywords?.join(', ') ?? '';
+
   useEffect(() => {
     document.title = title;
 
@@ -22,13 +39,24 @@ export function useDocumentMeta({ title, description, canonicalPath, jsonLd }: M
     };
 
     setMeta('name', 'description', description);
+    if (keywordsKey) setMeta('name', 'keywords', keywordsKey);
+    if (robots) setMeta('name', 'robots', robots);
+    if (ogType) setMeta('property', 'og:type', ogType);
     setMeta('property', 'og:title', title);
     setMeta('property', 'og:description', description);
     setMeta('name', 'twitter:title', title);
     setMeta('name', 'twitter:description', description);
 
+    if (ogImage) {
+      const absoluteImg = /^https?:\/\//i.test(ogImage)
+        ? ogImage
+        : `${SITE_ORIGIN}${ogImage.startsWith('/') ? ogImage : `/${ogImage}`}`;
+      setMeta('property', 'og:image', absoluteImg);
+      setMeta('name', 'twitter:image', absoluteImg);
+    }
+
     if (canonicalPath) {
-      const canonicalUrl = `https://about.zunify.site${canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`}`;
+      const canonicalUrl = `${SITE_ORIGIN}${canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`}`;
       let link = document.querySelector('link[rel="canonical"]');
       if (!link) {
         link = document.createElement('link');
@@ -51,5 +79,5 @@ export function useDocumentMeta({ title, description, canonicalPath, jsonLd }: M
     } else if (existingScript) {
       existingScript.remove();
     }
-  }, [title, description, canonicalPath, jsonLd]);
+  }, [title, description, canonicalPath, keywordsKey, ogImage, ogType, robots, jsonLd]);
 }

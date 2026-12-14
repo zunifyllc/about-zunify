@@ -41,6 +41,8 @@ import {
   getUploadthingToken,
   isProductionRuntime,
 } from './src/server/env.js';
+import { generateLlmsTxt, injectDynamicSeoHtml } from './src/server/seo.js';
+import { buildInitialStoreSnapshot } from './src/shared/seedData.js';
 import {
   attachNeonAuthContext,
   bootstrapSuperAdmin,
@@ -2705,6 +2707,7 @@ export async function createApp(): Promise<express.Express> {
       const store = await loadStoreSnapshot();
       const body = generateRobotsTxt(getSiteUrl(), store.settings.robotsPolicy);
       res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+      res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=3600');
       res.send(body);
     })
   );
@@ -2720,6 +2723,7 @@ export async function createApp(): Promise<express.Express> {
         commitments: store.commitments,
       });
       res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+      res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=3600');
       res.send(xml);
     })
   );
@@ -2730,7 +2734,19 @@ export async function createApp(): Promise<express.Express> {
       const store = await loadStoreSnapshot();
       const xml = generateRssXml(getSiteUrl(), store.articles);
       res.setHeader('Content-Type', 'application/rss+xml; charset=utf-8');
+      res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=3600');
       res.send(xml);
+    })
+  );
+
+  app.get(
+    '/llms.txt',
+    asyncHandler(async (_req, res) => {
+      const store = await loadStoreSnapshot();
+      const body = generateLlmsTxt(getSiteUrl(), store);
+      res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+      res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=3600');
+      res.send(body);
     })
   );
 
@@ -2772,11 +2788,28 @@ export async function createApp(): Promise<express.Express> {
   } else {
     const distDir = path.resolve(process.cwd(), 'dist');
     app.use(express.static(distDir, { index: false }));
-    app.get('*', (_req, res) => {
-      const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
-      res.setHeader('Content-Type', 'text/html; charset=utf-8');
-      res.send(injectSiteMeta(indexHtml));
-    });
+    app.get(
+      '*',
+      asyncHandler(async (req, res) => {
+        const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+        let store;
+        try {
+          store = await loadStoreSnapshot();
+        } catch {
+          store = buildInitialStoreSnapshot();
+        }
+        const enrichedHtml = injectDynamicSeoHtml(
+          indexHtml,
+          req.path || '/',
+          getSiteUrl(),
+          store,
+          gsvToken
+        );
+        res.setHeader('Content-Type', 'text/html; charset=utf-8');
+        res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=300, stale-while-revalidate=600');
+        res.send(enrichedHtml);
+      })
+    );
   }
 
   return app;

@@ -23,6 +23,7 @@ import type {
   SiteSettings,
   StaticPage,
 } from './types.js';
+import { getProductSeoProfile } from './seoKeywords.js';
 
 export const EDITORIAL_IMAGES = {
   logo: '/assets/aistudio/Zunify_LLC_33bbaf8d.png',
@@ -1776,8 +1777,8 @@ export function createInitialSeedData(): FullStoreSnapshot {
           changedAt: nowIso,
         },
       ],
-      seoTitle: `${raw.name} — About Zunify`,
-      seoDescription: raw.shortDescription,
+      seoTitle: getProductSeoProfile(raw.slug, raw.name, raw.shortDescription).seoTitle,
+      seoDescription: getProductSeoProfile(raw.slug, raw.name, raw.shortDescription).seoDescription,
       createdAt: nowIso,
       updatedAt: nowIso,
     };
@@ -2825,9 +2826,9 @@ export function createInitialSeedData(): FullStoreSnapshot {
     socialLinks: [],
     robotsPolicy: '',
     googleSiteVerification: '',
-    defaultSeoTitle: 'About Zunify — Building Technology for Everyone',
+    defaultSeoTitle: 'About Zunify — 50 Free Online Tools, DeepSocial & Zunify AI (Naira 1.1)',
     defaultSeoDescription:
-      'Official corporate website for Zunify LLC. Explore its 50-tool roadmap, DeepSocial, and Zunify AI with Naira 1.1.',
+      'Official hub of Zunify LLC. Explore 50 free browser-based PDF, image, calculator, video, and developer tools alongside DeepSocial and Zunify AI with Naira 1.1.',
   };
 
   return {
