@@ -42,7 +42,7 @@ import {
   isProductionRuntime,
 } from './src/server/env.js';
 import { generateLlmsTxt, injectDynamicSeoHtml } from './src/server/seo.js';
-import { buildInitialStoreSnapshot } from './src/shared/seedData.js';
+import { createInitialSeedData } from './src/shared/seedData.js';
 import {
   attachNeonAuthContext,
   bootstrapSuperAdmin,
@@ -2796,7 +2796,7 @@ export async function createApp(): Promise<express.Express> {
         try {
           store = await loadStoreSnapshot();
         } catch {
-          store = buildInitialStoreSnapshot();
+          store = createInitialSeedData();
         }
         const enrichedHtml = injectDynamicSeoHtml(
           indexHtml,

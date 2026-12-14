@@ -69,7 +69,7 @@ function resolveRouteSeo(
     name: 'Zunify LLC',
     alternateName: 'About Zunify',
     url: cleanBase,
-    email: store.settings.contactEmail || 'zunifytechllc@gmail.com',
+    email: 'zunifytechllc@gmail.com',
     logo: {
       '@type': 'ImageObject',
       url: defaultOgImage,
@@ -245,7 +245,7 @@ function resolveRouteSeo(
     if (article) {
       const title = article.seoTitle || `${article.title} — About Zunify Newsroom`;
       const description = article.seoDescription || article.excerpt;
-      const articleImage = toAbsoluteUrl(cleanBase, article.featuredImageUrl || store.settings.logoUrl);
+      const articleImage = toAbsoluteUrl(cleanBase, article.featuredImage || store.settings.logoUrl);
 
       const graph: Record<string, unknown>[] = [
         orgSchema,
@@ -253,7 +253,7 @@ function resolveRouteSeo(
           '@type': 'NewsArticle',
           headline: article.title,
           description,
-          datePublished: article.publishedAt || article.createdAt,
+          datePublished: article.publishedAt || article.updatedAt,
           dateModified: article.updatedAt,
           image: articleImage,
           author: { '@type': 'Organization', name: article.authorName || 'Zunify LLC' },
@@ -469,7 +469,7 @@ export function generateLlmsTxt(siteUrl: string, store: FullStoreSnapshot): stri
     }),
     '',
     '## Contact',
-    `- Email: ${store.settings.contactEmail || 'zunifytechllc@gmail.com'}`,
+    `- Email: ${'zunifytechllc@gmail.com'}`,
     `- Website: ${cleanBase}`,
   ];
 
