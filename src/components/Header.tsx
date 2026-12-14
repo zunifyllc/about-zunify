@@ -86,7 +86,7 @@ export const Header: React.FC = () => {
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-40 bg-white/80 backdrop-blur-xl border-b border-slate-200/60"
+      className="zunify-header sticky top-0 z-50 px-3 sm:px-5 pt-3"
     >
       <a
         href="#main-content"
@@ -95,26 +95,26 @@ export const Header: React.FC = () => {
         Skip to main content
       </a>
 
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
+      <div className="zunify-header__bar relative mx-auto max-w-[1440px] min-h-16 px-3 sm:px-5 lg:px-7 flex items-center justify-between gap-3 sm:gap-4">
         {/* Zone 1: Brand Wordmark */}
         <Link
           to="/"
-          className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 group"
+          className="zunify-header__brand inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 group min-w-0"
           aria-label="About Zunify home"
         >
           <img
             src={settings.logoUrl}
             alt="Zunify logo"
-            className="w-7 h-7 object-contain shrink-0"
+            className="w-8 h-8 object-contain shrink-0"
             referrerPolicy="no-referrer"
           />
-          <span className="font-display text-[19px] font-semibold tracking-tight text-[#202124] group-hover:text-[#1A73E8] transition-colors">
+          <span className="font-display text-[18px] sm:text-[19px] font-semibold tracking-tight text-[#202124] group-hover:text-[#087e62] transition-colors truncate">
             {settings.siteName}
           </span>
         </Link>
 
         {/* Zone 2: Desktop Navigation Links */}
-        <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-7">
+        <nav aria-label="Main navigation" className="zunify-header__nav hidden lg:flex items-center justify-center gap-1">
           {navConfigs.map((item) =>
             item.hasDropdown ? (
               <button
@@ -123,10 +123,10 @@ export const Header: React.FC = () => {
                 aria-expanded={openDropdown === item.key}
                 aria-haspopup="true"
                 onClick={() => toggleDropdown(item.key)}
-                className={`inline-flex items-center gap-1 py-2 text-[15px] font-medium whitespace-nowrap shrink-0 transition-colors border-b-2 ${
+                className={`zunify-header__navitem inline-flex items-center gap-1.5 px-3 xl:px-3.5 py-2.5 text-[14px] xl:text-[14.5px] font-medium whitespace-nowrap shrink-0 transition-all rounded-xl border ${
                   openDropdown === item.key || location.pathname.startsWith(item.href)
-                    ? 'text-[#1A73E8] border-[#1A73E8]'
-                    : 'text-[#5F6368] border-transparent hover:text-[#202124]'
+                    ? 'text-[#087e62] border-emerald-500/20 bg-emerald-500/[0.07]'
+                    : 'text-[#53616a] border-transparent hover:text-[#087e62] hover:bg-emerald-500/[0.055]'
                 }`}
               >
                 <span>{item.label}</span>
@@ -141,7 +141,7 @@ export const Header: React.FC = () => {
               <Link
                 key={item.label}
                 to={item.href}
-                className={`py-2 text-[15px] font-medium whitespace-nowrap shrink-0 transition-colors border-b-2 ${
+                className={`zunify-header__navitem px-3 xl:px-3.5 py-2.5 text-[14px] xl:text-[14.5px] font-medium whitespace-nowrap shrink-0 transition-all rounded-xl border ${
                   location.pathname.startsWith(item.href)
                     ? 'text-[#1A73E8] border-[#1A73E8]'
                     : 'text-[#5F6368] border-transparent hover:text-[#202124]'
@@ -154,7 +154,7 @@ export const Header: React.FC = () => {
         </nav>
 
         {/* Zone 3: Utility Controls & Primary Contact Link */}
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="zunify-header__actions flex items-center gap-1 sm:gap-1.5 shrink-0">
           <button
             type="button"
             onClick={() => {
@@ -164,7 +164,7 @@ export const Header: React.FC = () => {
             }}
             aria-label="Open website search"
             aria-expanded={searchOpen}
-            className="w-10 h-10 inline-flex items-center justify-center rounded-full text-[#5F6368] hover:text-[#202124] hover:bg-[#F8F9FA] transition-colors"
+            className="zunify-icon-button w-10 h-10 inline-flex items-center justify-center rounded-xl text-[#53616a] hover:text-[#087e62] transition-all"
           >
             <Search className="w-[18px] h-[18px]" aria-hidden="true" />
           </button>
@@ -179,10 +179,10 @@ export const Header: React.FC = () => {
               }}
               aria-label="Open Zunify Products Launcher"
               aria-expanded={launcherOpen}
-              className={`w-10 h-10 inline-flex items-center justify-center rounded-full transition-colors ${
+              className={`zunify-icon-button w-10 h-10 inline-flex items-center justify-center rounded-xl transition-all ${
                 launcherOpen
-                  ? 'bg-[#E8F0FE] text-[#1A73E8]'
-                  : 'text-[#5F6368] hover:text-[#202124] hover:bg-[#F8F9FA]'
+                  ? 'bg-emerald-500/[0.09] text-[#087e62]'
+                  : 'text-[#53616a] hover:text-[#087e62]'
               }`}
             >
               <LayoutGrid className="w-[18px] h-[18px]" aria-hidden="true" />
@@ -192,7 +192,7 @@ export const Header: React.FC = () => {
 
           <Link
             to="/about/contact"
-            className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-[#1A73E8] hover:bg-[#E8F0FE] rounded-full transition-colors whitespace-nowrap shrink-0"
+            className="zunify-header__contact hidden sm:inline-flex items-center justify-center px-4 py-2.5 text-sm font-semibold text-white rounded-xl transition-all whitespace-nowrap shrink-0"
           >
             Contact
           </Link>
@@ -202,7 +202,7 @@ export const Header: React.FC = () => {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="lg:hidden w-11 h-11 inline-flex items-center justify-center rounded-full text-[#202124] hover:bg-[#F8F9FA] transition-colors"
+            className="zunify-icon-button lg:hidden w-11 h-11 inline-flex items-center justify-center rounded-xl text-[#202124] transition-all"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -211,7 +211,7 @@ export const Header: React.FC = () => {
 
       {/* Expandable Search Bar */}
       {searchOpen && (
-        <div className="border-t border-slate-200/60 bg-white/90 backdrop-blur-xl">
+        <div className="zunify-header__floating zunify-header__search">
           <div className="max-w-[900px] mx-auto px-4 sm:px-6 py-4">
             <form onSubmit={handleSearchSubmit} className="flex items-center gap-3">
               <Search className="w-5 h-5 text-[#5F6368] shrink-0" aria-hidden="true" />
@@ -229,7 +229,7 @@ export const Header: React.FC = () => {
               />
               <button
                 type="submit"
-                className="px-5 py-2 text-sm font-medium bg-[#1A73E8] text-white rounded-full hover:bg-[#1557B0] transition-colors whitespace-nowrap shrink-0"
+                className="px-5 py-2.5 text-sm font-semibold bg-[#087e62] text-white rounded-xl hover:bg-[#066b53] transition-colors whitespace-nowrap shrink-0"
               >
                 Search
               </button>
@@ -249,11 +249,11 @@ export const Header: React.FC = () => {
       {/* Desktop Dropdown Panel */}
       {openDropdown && (
         <div
-          className="hidden lg:block border-t border-slate-200/60 bg-white/90 backdrop-blur-2xl shadow-xl"
+          className="zunify-header__floating zunify-header__dropdown hidden lg:block"
           role="region"
           aria-label={`${openDropdown} submenu`}
         >
-          <div className="max-w-[1280px] mx-auto px-8 py-8">
+          <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-6 sm:py-8">
             {openDropdown === 'products' ? (
               <div className="grid grid-cols-12 gap-8">
                 <div className="col-span-4 pr-6 border-r border-[#F1F3F4]">
@@ -332,7 +332,7 @@ export const Header: React.FC = () => {
 
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-slate-200/60 bg-white/95 backdrop-blur-2xl max-h-[82vh] overflow-y-auto">
+        <div className="zunify-header__floating zunify-header__mobile lg:hidden max-h-[82vh] overflow-y-auto">
           <nav aria-label="Mobile navigation" className="px-4 py-4 space-y-1">
             {navConfigs.map((item) =>
               item.hasDropdown && item.key ? (
@@ -380,13 +380,13 @@ export const Header: React.FC = () => {
             <div className="pt-3 flex flex-col gap-2 px-3">
               <Link
                 to="/about/contact"
-                className="w-full min-h-[44px] inline-flex items-center justify-center rounded-full bg-[#1A73E8] text-white text-sm font-medium"
+                className="w-full min-h-[44px] inline-flex items-center justify-center rounded-xl bg-[#087e62] text-white text-sm font-semibold"
               >
                 Contact Zunify
               </Link>
               <Link
                 to="/search"
-                className="w-full min-h-[44px] inline-flex items-center justify-center rounded-full border border-[#DADCE0] text-[#202124] text-sm font-medium"
+                className="w-full min-h-[44px] inline-flex items-center justify-center rounded-xl border border-[#DADCE0] text-[#202124] text-sm font-medium"
               >
                 Search Ecosystem
               </Link>
