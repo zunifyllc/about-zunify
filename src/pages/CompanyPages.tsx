@@ -82,6 +82,17 @@ export const CompanyEditorialPage: React.FC<{
       )}
 
       {slug === 'mission' && (
+        <section className="mt-10 max-w-4xl rounded-3xl border border-[#DADCE0] bg-white/75 p-7 sm:p-10 shadow-sm backdrop-blur-xl">
+          <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#202124]">
+            Building technology for everyone.
+          </h2>
+          <p className="mt-5 text-lg sm:text-xl leading-relaxed text-[#5F6368]">
+            <span>Our </span><span className="font-semibold text-[#4285F4]">mission</span><span> is to organize the world's </span><span className="font-semibold text-[#EA4335]">information</span><span> and make it </span><span className="font-semibold text-[#34A853]">universally accessible</span><span> and </span><span className="font-semibold text-[#F9AB00]">useful</span><span>.</span>
+          </p>
+        </section>
+      )}
+
+      {slug === 'mission' && (
         <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="p-8 rounded-3xl bg-[#F8F9FA] border border-[#DADCE0]">
             <p className="text-xs font-semibold text-[#1A73E8] mb-2">Our Mission</p>
