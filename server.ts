@@ -2729,7 +2729,7 @@ export async function createApp(): Promise<express.Express> {
   );
 
   app.get(
-    '/feed.xml',
+    ['/feed.xml', '/rss.xml'],
     asyncHandler(async (_req, res) => {
       const store = await loadStoreSnapshot();
       const xml = generateRssXml(getSiteUrl(), store.articles);

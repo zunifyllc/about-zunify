@@ -428,9 +428,10 @@ export function injectDynamicSeoHtml(
     `    <script id="zunify-ssr-jsonld" type="application/ld+json">${ldJsonPayload}</script>\n  </head>`
   );
 
+  const ecosystemHubHtml = '<section aria-label="Zunify LLC Ecosystem"><h2>Zunify LLC Live Web Properties</h2><nav><a href="https://pdf.zunify.site/">ZunifyPDF</a> | <a href="https://images.zunify.site/">ZunifyImage</a> | <a href="https://passport.zunify.site/">Zunify Passport</a> | <a href="https://resumes.zunify.site/">ZunifyResumes</a> | <a href="https://construct.zunify.site/">ZuniConstruct</a> | <a href="https://cybercode.zunify.site/">CyberCode</a> | <a href="https://deepsocial.zunify.site/">DeepSocial</a> | <a href="https://nairaflux.zunify.site/">Naira Flux</a> | <a href="https://primetime.zunify.site/">Prime Time</a> | <a href="https://usanews.zunify.site/">Zunify News USA</a> | <a href="https://shopwithtrust.zunify.store/">Shop With Trust</a> | <a href="https://carthive.zunify.store/">CartHive</a> | <a href="https://lunasheen.zunify.store/">Lunasheen</a></nav></section>';
   out = out.replace(
     '<div id="root"></div>',
-    `<div id="root"></div>\n    <noscript>${seo.noscriptHtml}</noscript>`
+    `<div id="root">${seo.noscriptHtml}${ecosystemHubHtml}</div>`
   );
 
   return out;
