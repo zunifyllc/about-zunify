@@ -11,8 +11,15 @@ export const SITE_BRAND_KEYWORDS: string[] = [
   'free online tools 2026',
   'all-in-one web tools platform',
   'browser-based tools no signup',
+  'privacy-first online utilities no upload',
   '50 free online tools',
-  'privacy-first online utilities',
+  'ZunifyPDF',
+  'ZunifyImage',
+  'Zunify Passport',
+  'ZunifyResumes',
+  'Zunify Construct',
+  'ZunifyQR',
+  'VidFetch',
   'DeepSocial',
   'Zunify AI Naira 1.1',
 ];
@@ -541,6 +548,27 @@ export const STATIC_ROUTE_SEO: Record<string, SeoProfile> = {
       'Explore Zunify LLC’s public commitments to user privacy, security, accessibility, and transparent, honest software.',
     keywords: ['Zunify commitments', 'privacy-first web tools', 'responsible technology', 'accessible web software'],
     viralHook: 'How Zunify LLC builds privacy-first, honest, and accessible web tools.',
+  },
+  '/contact': {
+    seoTitle: 'Contact Zunify LLC — Product Support, Press & Partnerships | About Zunify',
+    seoDescription:
+      'Contact the Zunify LLC engineering and support team for questions, bug reports, media inquiries, or partnership requests across our 50-tool ecosystem.',
+    keywords: ['contact Zunify LLC', 'About Zunify support', 'Zunify partnerships', 'Zunify media inquiries'],
+    viralHook: 'Get in touch with the Zunify LLC team.',
+  },
+  '/privacy': {
+    seoTitle: 'Privacy Policy — Local Browser Processing & Zero-Upload Standards | About Zunify',
+    seoDescription:
+      'Read how About Zunify and Zunify LLC protect user privacy across our browser-first PDF, image, passport, resume, QR, and video tools.',
+    keywords: ['Zunify LLC privacy policy', 'About Zunify privacy', 'privacy-first online tools'],
+    viralHook: 'Transparent privacy standards across the Zunify LLC ecosystem.',
+  },
+  '/terms': {
+    seoTitle: 'Terms of Service — About Zunify & Zunify LLC Web Tools',
+    seoDescription:
+      'Review the Terms of Service for About Zunify and Zunify LLC’s free browser-based web utilities and platforms.',
+    keywords: ['Zunify LLC terms of service', 'About Zunify terms', 'free web tools terms'],
+    viralHook: 'Terms of service for About Zunify and Zunify LLC.',
   },
 };
 
