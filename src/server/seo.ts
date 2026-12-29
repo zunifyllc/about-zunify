@@ -325,7 +325,7 @@ function resolveRouteSeo(
     },
   ];
 
-  if (pathname === '/' || pathname === '/products') {
+  if (pathname === '/') {
     graph.push({
       '@type': 'ItemList',
       name: 'Zunify LLC 50+ Free Online Tools & Platforms',
@@ -337,6 +337,88 @@ function resolveRouteSeo(
         url: `${cleanBase}/products/${p.slug}`,
       })),
     });
+    graph.push({
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'Are Zunify LLC online tools free to use without signup?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Yes. Core browser-based tools across ZunifyPDF, ZunifyImage, Zunify Passport, ZunifyResumes, Zunify Construct, ZunifyQR, and VidFetch are free to use with no mandatory signup and zero forced watermarks.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Do Zunify browser utilities upload my files to a server?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Most Zunify tools process PDFs, images, passport photos, QR codes, resumes, and calculations locally inside your browser for maximum privacy, with optional encrypted cloud saves only when you explicitly choose them.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'What products are live in the Zunify LLC ecosystem?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Live Zunify properties include ZunifyPDF, ZunifyImage, Zunify Passport, ZunifyResumes, Zunify Construct, ZunifyQR, VidFetch, DeepSocial, CyberCode, Naira Flux, Prime Time, Shop With Trust, CartHive, and Zunify News USA.',
+          },
+        },
+      ],
+    });
+  } else {
+    const cleanLabel = title.split('—')[0].split('|')[0].trim() || 'Page';
+    const isCollection =
+      pathname === '/products' ||
+      pathname === '/products/available' ||
+      pathname === '/coming-soon' ||
+      pathname === '/news' ||
+      pathname === '/newsroom';
+    const pageType =
+      pathname === '/about' || pathname === '/about/leadership'
+        ? 'AboutPage'
+        : pathname === '/contact'
+          ? 'ContactPage'
+          : isCollection
+            ? 'CollectionPage'
+            : 'WebPage';
+
+    graph.push({
+      '@type': pageType,
+      name: title,
+      description,
+      url: canonicalUrl,
+      isPartOf: { '@id': `${cleanBase}/#website` },
+    });
+    graph.push({
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'About Zunify', item: `${cleanBase}/` },
+        { '@type': 'ListItem', position: 2, name: cleanLabel, item: canonicalUrl },
+      ],
+    });
+
+    if (pathname === '/products' || pathname === '/products/available' || pathname === '/coming-soon') {
+      const scopedList =
+        pathname === '/products/available'
+          ? publicProducts.filter((p) => p.lifecycleStatus === 'Live' || p.lifecycleStatus === 'Beta')
+          : pathname === '/coming-soon'
+            ? publicProducts.filter((p) => p.lifecycleStatus === 'Coming Soon')
+            : publicProducts;
+      if (scopedList.length > 0) {
+        graph.push({
+          '@type': 'ItemList',
+          name: cleanLabel,
+          numberOfItems: scopedList.length,
+          itemListElement: scopedList.slice(0, 25).map((p, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            name: p.name,
+            url: `${cleanBase}/products/${p.slug}`,
+          })),
+        });
+      }
+    }
   }
 
   const catLinks = store.categories
@@ -423,12 +505,13 @@ export function injectDynamicSeoHtml(
     '@graph': seo.jsonLdGraph,
   }).replace(/<\/script/gi, '<\\/script');
 
+  out = out.replace(/\s*<script[^>]*type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/gi, '');
   out = out.replace(
     '</head>',
     `    <script id="zunify-ssr-jsonld" type="application/ld+json">${ldJsonPayload}</script>\n  </head>`
   );
 
-  const ecosystemHubHtml = '<section aria-label="Zunify LLC Ecosystem"><h2>Zunify LLC Live Web Properties</h2><nav><a href="https://pdf.zunify.site/">ZunifyPDF</a> | <a href="https://images.zunify.site/">ZunifyImage</a> | <a href="https://passport.zunify.site/">Zunify Passport</a> | <a href="https://resumes.zunify.site/">ZunifyResumes</a> | <a href="https://construct.zunify.site/">ZuniConstruct</a> | <a href="https://cybercode.zunify.site/">CyberCode</a> | <a href="https://deepsocial.zunify.site/">DeepSocial</a> | <a href="https://nairaflux.zunify.site/">Naira Flux</a> | <a href="https://primetime.zunify.site/">Prime Time</a> | <a href="https://usanews.zunify.site/">Zunify News USA</a> | <a href="https://shopwithtrust.zunify.store/">Shop With Trust</a> | <a href="https://carthive.zunify.store/">CartHive</a> | <a href="https://lunasheen.zunify.store/">Lunasheen</a></nav></section>';
+  const ecosystemHubHtml = '<section aria-label="Zunify LLC Ecosystem"><h2>Zunify LLC Live Web Properties</h2><nav><a href="https://pdf.zunify.site/">ZunifyPDF</a> | <a href="https://images.zunify.site/">ZunifyImage</a> | <a href="https://passport.zunify.site/">Zunify Passport</a> | <a href="https://resumes.zunify.site/">ZunifyResumes</a> | <a href="https://construct.zunify.site/">ZuniConstruct</a> | <a href="https://vidfetch.zunify.site/">VidFetch</a> | <a href="https://qr.zunify.site/">ZunifyQR</a> | <a href="https://cybercode.zunify.site/">CyberCode</a> | <a href="https://deepsocial.zunify.site/">DeepSocial</a> | <a href="https://nairaflux.zunify.site/">Naira Flux</a> | <a href="https://primetime.zunify.site/">Prime Time</a> | <a href="https://usanews.zunify.site/">Zunify News USA</a> | <a href="https://shopwithtrust.zunify.store/">Shop With Trust</a> | <a href="https://carthive.zunify.store/">CartHive</a> | <a href="https://lunasheen.zunify.store/">Lunasheen</a></nav></section>';
   out = out.replace(
     '<div id="root"></div>',
     `<div id="root">${seo.noscriptHtml}${ecosystemHubHtml}</div>`
